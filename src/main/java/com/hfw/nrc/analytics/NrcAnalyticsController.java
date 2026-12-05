@@ -37,6 +37,25 @@ public class NrcAnalyticsController {
 	@Autowired
 	private RchoScopeResolver rchoScopeResolver;
 
+	/**
+	 * A HOSPITAL_USER (district/taluka/CHC/PHC login) gets resolveHospitalId's
+	 * own hospitalId back (never admin/RCHO - resolveHospitalId returns null
+	 * for them, since neither has a single hospitalId of their own), reusing
+	 * the exact same resolver the rest of the app already trusts for hospital
+	 * scoping. Threaded alongside the existing districtId resolution into
+	 * every endpoint below so a hospital login's analytics reflect only its
+	 * own hospital, not its whole district/taluka - the district-wide
+	 * resolveDistrictId result is left as the fallback bucket
+	 * (district/hospitalId combination - see NrcAnalyticsService
+	 * #hospitalToDistrictMap) rather than reworked itself, since
+	 * resolveDistrictId is also relied on by non-analytics endpoints
+	 * (In-Patient Care/Follow-up) with its original, still-correct meaning.
+	 */
+	private Integer resolveOnlyHospitalId() {
+		Integer resolved = SecurityUtils.resolveHospitalId(null);
+		return SecurityUtils.isDenied(resolved) ? null : resolved;
+	}
+
 	@GetMapping("/admissionDischarge")
 	public List<Map<String, Object>> admissionDischarge(
 			@RequestParam(required = false) Integer startYear,
@@ -44,7 +63,7 @@ public class NrcAnalyticsController {
 			@RequestParam(required = false) Integer districtId) {
 		Integer resolved = rchoScopeResolver.resolveDistrictId(districtId, SecurityUtils.currentUser());
 		LocalDate[] range = service.resolveDateRange(startYear, month);
-		return service.admissionDischarge(range[0], range[1], resolved);
+		return service.admissionDischarge(range[0], range[1], resolved, resolveOnlyHospitalId());
 	}
 
 	@GetMapping("/inPatientCare")
@@ -54,7 +73,7 @@ public class NrcAnalyticsController {
 			@RequestParam(required = false) Integer districtId) {
 		Integer resolved = rchoScopeResolver.resolveDistrictId(districtId, SecurityUtils.currentUser());
 		LocalDate[] range = service.resolveDateRange(startYear, month);
-		return service.inPatientCare(range[0], range[1], resolved);
+		return service.inPatientCare(range[0], range[1], resolved, resolveOnlyHospitalId());
 	}
 
 	/** Forecast page (was Outcome Distribution) - simple linear-trend projection, see NrcAnalyticsService#forecast's javadoc. type: ALL/ADMISSION/INPATIENTCARE/DISCHARGE/FOLLOWUP. window: 3/6/9/12 (months ahead). */
@@ -64,7 +83,7 @@ public class NrcAnalyticsController {
 			@RequestParam(required = false) Integer districtId,
 			@RequestParam(required = false, defaultValue = "3") Integer window) {
 		Integer resolved = rchoScopeResolver.resolveDistrictId(districtId, SecurityUtils.currentUser());
-		return service.forecast(type, resolved, window);
+		return service.forecast(type, resolved, window, resolveOnlyHospitalId());
 	}
 
 	@GetMapping("/outcomeDistribution")
@@ -74,7 +93,7 @@ public class NrcAnalyticsController {
 			@RequestParam(required = false) Integer districtId) {
 		Integer resolved = rchoScopeResolver.resolveDistrictId(districtId, SecurityUtils.currentUser());
 		LocalDate[] range = service.resolveDateRange(startYear, month);
-		return service.outcomeDistribution(range[0], range[1], resolved);
+		return service.outcomeDistribution(range[0], range[1], resolved, resolveOnlyHospitalId());
 	}
 
 	@GetMapping("/bedOccupancy")
@@ -84,10 +103,10 @@ public class NrcAnalyticsController {
 			@RequestParam(required = false) Integer districtId) {
 		Integer resolved = rchoScopeResolver.resolveDistrictId(districtId, SecurityUtils.currentUser());
 		LocalDate[] range = service.resolveDateRange(startYear, month);
-		return service.bedOccupancy(range[0], range[1], resolved);
+		return service.bedOccupancy(range[0], range[1], resolved, resolveOnlyHospitalId());
 	}
 
-	/** Bed Occupancy comprehensive dashboard's in-built worksheet - one row per NRC, not per district. Same ADMIN/RCHO scoping as every other endpoint here (RCHO sees their own district only). */
+	/** Bed Occupancy comprehensive dashboard's in-built worksheet - one row per NRC, not per district. Same ADMIN/RCHO scoping as every other endpoint here (RCHO sees their own district only; a HOSPITAL_USER sees only their own row). */
 	@GetMapping("/bedOccupancyWorksheet")
 	public List<Map<String, Object>> bedOccupancyWorksheet(
 			@RequestParam(required = false) Integer startYear,
@@ -95,7 +114,7 @@ public class NrcAnalyticsController {
 			@RequestParam(required = false) Integer districtId) {
 		Integer resolved = rchoScopeResolver.resolveDistrictId(districtId, SecurityUtils.currentUser());
 		LocalDate[] range = service.resolveDateRange(startYear, month);
-		return service.bedOccupancyWorksheet(range[0], range[1], resolved);
+		return service.bedOccupancyWorksheet(range[0], range[1], resolved, resolveOnlyHospitalId());
 	}
 
 	@GetMapping("/hr")
@@ -104,7 +123,7 @@ public class NrcAnalyticsController {
 			@RequestParam(required = false) Integer districtId,
 			@RequestParam(required = false) Integer fyStartYear) {
 		Integer resolved = rchoScopeResolver.resolveDistrictId(districtId, SecurityUtils.currentUser());
-		return service.hr(role, resolved, fyStartYear);
+		return service.hr(role, resolved, fyStartYear, resolveOnlyHospitalId());
 	}
 
 	/** HR Staffing tooltip - all-designation breakdown per district, same shape as In-Patient Care's map tooltip. */
@@ -113,7 +132,7 @@ public class NrcAnalyticsController {
 			@RequestParam(required = false) Integer districtId,
 			@RequestParam(required = false) Integer fyStartYear) {
 		Integer resolved = rchoScopeResolver.resolveDistrictId(districtId, SecurityUtils.currentUser());
-		return service.hrDesignationBreakdown(resolved, fyStartYear);
+		return service.hrDesignationBreakdown(resolved, fyStartYear, resolveOnlyHospitalId());
 	}
 
 	@GetMapping("/hrGauge")

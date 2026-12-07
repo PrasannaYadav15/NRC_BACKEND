@@ -20,6 +20,7 @@ import com.hfw.nrc.domain.NrcDischarge;
 import com.hfw.nrc.domain.Outcome;
 import com.hfw.nrc.domain.Taluka;
 import com.hfw.nrc.report.NrcReportService;
+import com.hfw.nrc.service.NrcHrPostService;
 import com.hfw.nrc.repository.DistrictRepository;
 import com.hfw.nrc.repository.HospitalDetailRepository;
 import com.hfw.nrc.repository.HospitalRepository;
@@ -60,6 +61,8 @@ public class NrcAnalyticsService {
 	private OutcomeRepository outcomeRepository;
 	@Autowired
 	private HospitalDetailRepository hospitalDetailRepository;
+	@Autowired
+	private NrcHrPostService hrPostService;
 
 	/** FY = Apr 1 - Mar 31, capped at today; optional month narrows to one calendar month within that FY. Mirrors KABHI's own resolveDateRange. */
 	public LocalDate[] resolveDateRange(Integer startYear, Integer month) {
@@ -90,13 +93,42 @@ public class NrcAnalyticsService {
 
 	/** Every hospital in scope, keyed by hId -> its districtId - built once per request from the cheap per-district hospital lookup, so the heavier admission/discharge/outcome queries below can run once in bulk instead of once per hospital. */
 	private Map<Integer, Integer> hospitalToDistrictMap(List<District> districts) {
+		return hospitalToDistrictMap(districts, null);
+	}
+
+	/**
+	 * onlyHospitalId narrows this map to just that one hospital (still keyed
+	 * by its real districtId, so the existing per-district row-building loops
+	 * in every caller below need no structural change) - this is the single
+	 * shared choke point that rescopes every analytics endpoint from
+	 * district-wide to hospital-only for a HOSPITAL_USER login. Per the
+	 * user's explicit ask: a hospital login's analytics must reflect only
+	 * what THAT hospital has recorded, not its whole district/taluka -
+	 * before this, a HOSPITAL_USER's resolved "district" scope still summed
+	 * every hospital in that district, not just their own.
+	 */
+	private Map<Integer, Integer> hospitalToDistrictMap(List<District> districts, Integer onlyHospitalId) {
 		Map<Integer, Integer> map = new HashMap<>();
 		for (District d : districts) {
 			for (Hospital h : hospitalRepository.findByDistrictId(d.getDistrictId().intValue())) {
 				map.put(h.getHId(), d.getDistrictId().intValue());
 			}
 		}
+		if (onlyHospitalId != null) {
+			map.keySet().retainAll(java.util.Set.of(onlyHospitalId));
+		}
 		return map;
+	}
+
+	/** Swaps a hospital-scoped row's label from its district's name to its own hospital name, so a HOSPITAL_USER's chart/tooltip doesn't confusingly read "Chitradurga" for data that's actually just their own PHC/CHC. No-op (and a no-op is correct) for the admin/RCHO district-wide case. */
+	private void relabelForHospitalScope(List<Map<String, Object>> rows, Integer onlyHospitalId) {
+		if (onlyHospitalId == null || rows.size() != 1) {
+			return;
+		}
+		String hospitalName = hospitalRepository.findById(onlyHospitalId).map(Hospital::getName).orElse(null);
+		if (hospitalName != null) {
+			rows.get(0).put("districtName", hospitalName);
+		}
 	}
 
 	/**
@@ -105,12 +137,12 @@ public class NrcAnalyticsService {
 	 * take a long time to load" report). Now two grouped queries total, regardless of how many
 	 * hospitals are in scope.
 	 */
-	public List<Map<String, Object>> admissionDischarge(LocalDate start, LocalDate end, Integer onlyDistrictId) {
+	public List<Map<String, Object>> admissionDischarge(LocalDate start, LocalDate end, Integer onlyDistrictId, Integer onlyHospitalId) {
 		Timestamp startTs = Timestamp.valueOf(start.atStartOfDay());
 		Timestamp endTs = Timestamp.valueOf(end.atTime(23, 59, 59));
 
 		List<District> districts = districtsInScope(onlyDistrictId);
-		Map<Integer, Integer> hospitalToDistrict = hospitalToDistrictMap(districts);
+		Map<Integer, Integer> hospitalToDistrict = hospitalToDistrictMap(districts, onlyHospitalId);
 		List<Integer> hIds = new ArrayList<>(hospitalToDistrict.keySet());
 
 		Map<Integer, Integer> admissionsByDistrict = new HashMap<>();
@@ -139,6 +171,7 @@ public class NrcAnalyticsService {
 			row.put("total", admissions + discharges);
 			rows.add(row);
 		}
+		relabelForHospitalScope(rows, onlyHospitalId);
 		return rows;
 	}
 
@@ -159,9 +192,9 @@ public class NrcAnalyticsService {
 	 * period filter (computed fresh every call, see
 	 * NrcAdmissionRepository#countAllTimeAdmissionsGroupedByHospital).
 	 */
-	public List<Map<String, Object>> inPatientCare(LocalDate start, LocalDate end, Integer onlyDistrictId) {
+	public List<Map<String, Object>> inPatientCare(LocalDate start, LocalDate end, Integer onlyDistrictId, Integer onlyHospitalId) {
 		List<District> districts = districtsInScope(onlyDistrictId);
-		Map<Integer, Integer> hospitalToDistrict = hospitalToDistrictMap(districts);
+		Map<Integer, Integer> hospitalToDistrict = hospitalToDistrictMap(districts, onlyHospitalId);
 		List<Integer> hIds = new ArrayList<>(hospitalToDistrict.keySet());
 
 		Map<Integer, int[]> byDistrict = sumInPatientCareMetricsByGroup(hIds, hospitalToDistrict, start, end);
@@ -182,6 +215,7 @@ public class NrcAnalyticsService {
 			row.put("total", m[2]);
 			rows.add(row);
 		}
+		relabelForHospitalScope(rows, onlyHospitalId);
 		return rows;
 	}
 
@@ -233,14 +267,14 @@ public class NrcAnalyticsService {
 	}
 
 	/** Same N+1-to-bulk fix as admissionDischarge above, via countOutcomesGroupedByHospitalAndOutcome. */
-	public List<Map<String, Object>> outcomeDistribution(LocalDate start, LocalDate end, Integer onlyDistrictId) {
+	public List<Map<String, Object>> outcomeDistribution(LocalDate start, LocalDate end, Integer onlyDistrictId, Integer onlyHospitalId) {
 		Timestamp startTs = Timestamp.valueOf(start.atStartOfDay());
 		Timestamp endTs = Timestamp.valueOf(end.atTime(23, 59, 59));
 		Map<Integer, String> outcomeNames = new HashMap<>();
 		for (Outcome o : outcomeRepository.findAll()) outcomeNames.put(o.getOutcomeId(), o.getOutcome());
 
 		List<District> districts = districtsInScope(onlyDistrictId);
-		Map<Integer, Integer> hospitalToDistrict = hospitalToDistrictMap(districts);
+		Map<Integer, Integer> hospitalToDistrict = hospitalToDistrictMap(districts, onlyHospitalId);
 		List<Integer> hIds = new ArrayList<>(hospitalToDistrict.keySet());
 
 		// index: 0=improved, 1=lama, 2=death, 3=referred, 4=nonRespondent
@@ -276,6 +310,7 @@ public class NrcAnalyticsService {
 			row.put("total", c[0] + c[1] + c[2] + c[3] + c[4]);
 			rows.add(row);
 		}
+		relabelForHospitalScope(rows, onlyHospitalId);
 		return rows;
 	}
 
@@ -287,9 +322,9 @@ public class NrcAnalyticsService {
 	 * how many hospitals are in scope, same N+1-to-bulk fix as
 	 * admissionDischarge/outcomeDistribution above.
 	 */
-	public List<Map<String, Object>> bedOccupancy(LocalDate start, LocalDate end, Integer onlyDistrictId) {
+	public List<Map<String, Object>> bedOccupancy(LocalDate start, LocalDate end, Integer onlyDistrictId, Integer onlyHospitalId) {
 		List<District> districts = districtsInScope(onlyDistrictId);
-		Map<Integer, Integer> hospitalToDistrict = hospitalToDistrictMap(districts);
+		Map<Integer, Integer> hospitalToDistrict = hospitalToDistrictMap(districts, onlyHospitalId);
 		List<Integer> hIds = new ArrayList<>(hospitalToDistrict.keySet());
 		Map<Integer, BigDecimal> rateByHospital = computeBedOccupancyRatesBulk(hIds, start, end);
 
@@ -315,6 +350,7 @@ public class NrcAnalyticsService {
 			row.put("total", avg);
 			rows.add(row);
 		}
+		relabelForHospitalScope(rows, onlyHospitalId);
 		return rows;
 	}
 
@@ -336,7 +372,7 @@ public class NrcAnalyticsService {
 	 *    clearly labelled as such on the frontend, swappable once the real
 	 *    methodology arrives.
 	 */
-	public List<Map<String, Object>> bedOccupancyWorksheet(LocalDate start, LocalDate end, Integer onlyDistrictId) {
+	public List<Map<String, Object>> bedOccupancyWorksheet(LocalDate start, LocalDate end, Integer onlyDistrictId, Integer onlyHospitalId) {
 		List<District> districts = districtsInScope(onlyDistrictId);
 		Map<String, String> districtNames = new HashMap<>();
 		for (District d : districts) districtNames.put(d.getDistrictId().toString(), d.getDistrictName());
@@ -348,6 +384,12 @@ public class NrcAnalyticsService {
 				hospitals.add(h);
 				hospitalToDistrict.put(h.getHId(), d.getDistrictId().intValue());
 			}
+		}
+		if (onlyHospitalId != null) {
+			// Already one row per hospital here (unlike the other endpoints
+			// above) - just narrow the hospital list itself, no relabeling needed.
+			hospitals.removeIf(h -> h.getHId() != onlyHospitalId);
+			hospitalToDistrict.keySet().retainAll(java.util.Set.of(onlyHospitalId));
 		}
 		List<Integer> hIds = new ArrayList<>(hospitalToDistrict.keySet());
 
@@ -429,62 +471,54 @@ public class NrcAnalyticsService {
 	 * rebuilding all 5 roles' data just to keep 1) - now a single grouped
 	 * query across every hospital in scope.
 	 */
-	public List<Map<String, Object>> hr(String role, Integer onlyDistrictId, Integer fyStartYear) {
+	public List<Map<String, Object>> hr(String role, Integer onlyDistrictId, Integer fyStartYear, Integer onlyHospitalId) {
 		List<District> districts = districtsInScope(onlyDistrictId);
-		Map<Integer, Integer> hospitalToDistrict = hospitalToDistrictMap(districts);
+		Map<Integer, Integer> hospitalToDistrict = hospitalToDistrictMap(districts, onlyHospitalId);
 		List<Integer> hIds = new ArrayList<>(hospitalToDistrict.keySet());
 
 		boolean allRoles = role == null || "all".equalsIgnoreCase(role);
-		int minTypeId = allRoles ? 1 : ROLE_INDEX.get(role) * 4 + 1;
-		int maxTypeId = allRoles ? 20 : minTypeId + 3;
-		Timestamp[] fy = fyBounds(fyStartYear);
+		// fyStartYear is accepted but no longer meaningful - the live NrcHrPost
+		// system has no date dimension (current staffing state only, same as
+		// the HR page itself), unlike the old hospital_details snapshot this
+		// replaced.
+		Map<Integer, Map<String, int[]>> bulk = hrPostService.getWorkingAndSanctionedBulk(hIds);
 
-		// index: 0=sanctioned, 1=working, 2=vacant, 3=training
+		// index: 0=sanctioned, 1=working (no vacant/training dimension anymore - see javadoc above)
 		Map<Integer, int[]> byDistrict = new HashMap<>();
-		if (!hIds.isEmpty()) {
-			for (Object[] r : hospitalDetailRepository.sumHrByHospitalLatestSnapshot(hIds, minTypeId, maxTypeId, fy[0], fy[1])) {
-				Integer districtId = hospitalToDistrict.get(((Number) r[0]).intValue());
-				if (districtId == null) continue;
-				int[] bucket = byDistrict.computeIfAbsent(districtId, k -> new int[4]);
-				bucket[0] += ((Number) r[1]).intValue();
-				bucket[1] += ((Number) r[2]).intValue();
-				bucket[2] += ((Number) r[3]).intValue();
-				bucket[3] += ((Number) r[4]).intValue();
+		for (Map.Entry<Integer, Integer> e : hospitalToDistrict.entrySet()) {
+			Map<String, int[]> perDesignation = bulk.get(e.getKey());
+			if (perDesignation == null) continue;
+			int[] bucket = byDistrict.computeIfAbsent(e.getValue(), k -> new int[2]);
+			for (Map.Entry<String, int[]> d : perDesignation.entrySet()) {
+				if (!allRoles && NrcHrPostService.DESIGNATIONS.indexOf(d.getKey()) != ROLE_INDEX.get(role)) continue;
+				bucket[0] += d.getValue()[1]; // sanctioned
+				bucket[1] += d.getValue()[0]; // working
 			}
 		}
 
 		List<Map<String, Object>> rows = new ArrayList<>();
 		for (District d : districts) {
-			int[] c = byDistrict.getOrDefault(d.getDistrictId().intValue(), new int[4]);
+			int[] c = byDistrict.getOrDefault(d.getDistrictId().intValue(), new int[2]);
 			Map<String, Object> row = new LinkedHashMap<>();
 			row.put("districtId", d.getDistrictId());
 			row.put("districtName", d.getDistrictName());
 			row.put("sanctioned", c[0]);
 			row.put("working", c[1]);
-			row.put("vacant", c[2]);
-			row.put("training", c[3]);
+			row.put("vacant", Math.max(0, c[0] - c[1]));
+			row.put("training", 0);
 			row.put("total", c[1]);
 			rows.add(row);
 		}
+		relabelForHospitalScope(rows, onlyHospitalId);
 		return rows;
 	}
 
-	/** State-wide Sanctioned-vs-Working gauge, all roles combined, admin-only (enforced at the controller). Same bulk query as hr() above, unfiltered by district. */
+	/** State-wide Sanctioned-vs-Working gauge, all roles combined, admin-only (enforced at the controller). Same live NrcHrPost source as hr() above, unfiltered by district. */
 	public Map<String, Object> hrGauge(Integer fyStartYear) {
-		List<Integer> hIds = new ArrayList<>();
-		for (Hospital h : hospitalRepository.findAll()) hIds.add(h.getHId());
-		Timestamp[] fy = fyBounds(fyStartYear);
-
-		int totalSanctioned = 0, totalWorking = 0;
-		if (!hIds.isEmpty()) {
-			for (Object[] r : hospitalDetailRepository.sumHrByHospitalLatestSnapshot(hIds, 1, 20, fy[0], fy[1])) {
-				totalSanctioned += ((Number) r[1]).intValue();
-				totalWorking += ((Number) r[2]).intValue();
-			}
-		}
+		Map<String, Object> totals = hrPostService.getRecruitedAndSanctionedTotals(null);
 		Map<String, Object> result = new LinkedHashMap<>();
-		result.put("totalSanctioned", totalSanctioned);
-		result.put("totalWorking", totalWorking);
+		result.put("totalSanctioned", totals.get("sanctioned"));
+		result.put("totalWorking", totals.get("recruited"));
 		return result;
 	}
 
@@ -493,23 +527,24 @@ public class NrcAnalyticsService {
 	 * just one role / all-roles-combined) - same shape the In-Patient Care
 	 * map tooltip uses (plain label+count rows + one highlighted total).
 	 */
-	public List<Map<String, Object>> hrDesignationBreakdown(Integer onlyDistrictId, Integer fyStartYear) {
+	public List<Map<String, Object>> hrDesignationBreakdown(Integer onlyDistrictId, Integer fyStartYear, Integer onlyHospitalId) {
 		List<District> districts = districtsInScope(onlyDistrictId);
-		Map<Integer, Integer> hospitalToDistrict = hospitalToDistrictMap(districts);
+		Map<Integer, Integer> hospitalToDistrict = hospitalToDistrictMap(districts, onlyHospitalId);
 		List<Integer> hIds = new ArrayList<>(hospitalToDistrict.keySet());
-		Timestamp[] fy = fyBounds(fyStartYear);
+		// fyStartYear is accepted but no longer meaningful - see hr()'s own note above.
+		Map<Integer, Map<String, int[]>> bulk = hrPostService.getWorkingAndSanctionedBulk(hIds);
 
 		// per district: [officerW, nurseW, dieticianW, cookW, tenderW, officerS, nurseS, dieticianS, cookS, tenderS]
 		Map<Integer, int[]> byDistrict = new HashMap<>();
-		if (!hIds.isEmpty()) {
-			for (Object[] r : hospitalDetailRepository.sumHrByDesignationLatestSnapshot(hIds, fy[0], fy[1])) {
-				Integer districtId = hospitalToDistrict.get(((Number) r[0]).intValue());
-				if (districtId == null) continue;
-				int roleIdx = ((Number) r[1]).intValue();
+		for (Map.Entry<Integer, Integer> e : hospitalToDistrict.entrySet()) {
+			Map<String, int[]> perDesignation = bulk.get(e.getKey());
+			if (perDesignation == null) continue;
+			int[] bucket = byDistrict.computeIfAbsent(e.getValue(), k -> new int[10]);
+			for (Map.Entry<String, int[]> d : perDesignation.entrySet()) {
+				int roleIdx = NrcHrPostService.DESIGNATIONS.indexOf(d.getKey());
 				if (roleIdx < 0 || roleIdx > 4) continue;
-				int[] bucket = byDistrict.computeIfAbsent(districtId, k -> new int[10]);
-				bucket[roleIdx] += ((Number) r[3]).intValue(); // working
-				bucket[5 + roleIdx] += ((Number) r[2]).intValue(); // sanctioned
+				bucket[roleIdx] += d.getValue()[0]; // working
+				bucket[5 + roleIdx] += d.getValue()[1]; // sanctioned
 			}
 		}
 
@@ -530,18 +565,11 @@ public class NrcAnalyticsService {
 			row.put("totalSanctioned", totalSanctioned);
 			rows.add(row);
 		}
+		relabelForHospitalScope(rows, onlyHospitalId);
 		return rows;
 	}
 
 	private static final String[] ROLE_INDEX_KEYS = { "officer", "nurse", "dietician", "cook", "tender" };
-
-	/** null fyStartYear -> {null,null} (unbounded = "latest ever", the original behavior). Otherwise the FY's own Apr 1 - Mar 31 window. */
-	private Timestamp[] fyBounds(Integer fyStartYear) {
-		if (fyStartYear == null) return new Timestamp[] { null, null };
-		LocalDate start = LocalDate.of(fyStartYear, 4, 1);
-		LocalDate end = LocalDate.of(fyStartYear + 1, 3, 31);
-		return new Timestamp[] { Timestamp.valueOf(start.atStartOfDay()), Timestamp.valueOf(end.atTime(23, 59, 59)) };
-	}
 
 	/**
 	 * Every real Taluka in one district (NRC's own master list - not just
@@ -691,7 +719,7 @@ public class NrcAnalyticsService {
 	 * is a simple projection, not a smoothed one, same spirit as the
 	 * reference screenshots' own volatile predicted values.
 	 */
-	public Map<String, Object> forecast(String type, Integer districtId, int windowMonths) {
+	public Map<String, Object> forecast(String type, Integer districtId, int windowMonths, Integer onlyHospitalId) {
 		String t = type == null ? "ALL" : type.toUpperCase();
 		if (windowMonths <= 0) windowMonths = 3;
 
@@ -701,7 +729,7 @@ public class NrcAnalyticsService {
 		LocalDate histStart = historyMonths.get(0);
 		LocalDate histEnd = currentMonthStart.plusMonths(1).minusDays(1);
 
-		Map<String, Integer> countsByMonthKey = monthlyCountsForType(t, districtId, histStart, histEnd);
+		Map<String, Integer> countsByMonthKey = monthlyCountsForType(t, districtId, onlyHospitalId, histStart, histEnd);
 
 		double[] actual = new double[3];
 		for (int i = 0; i < 3; i++) {
@@ -758,24 +786,24 @@ public class NrcAnalyticsService {
 		return result;
 	}
 
-	private Map<String, Integer> monthlyCountsForType(String type, Integer districtId, LocalDate start, LocalDate end) {
+	private Map<String, Integer> monthlyCountsForType(String type, Integer districtId, Integer onlyHospitalId, LocalDate start, LocalDate end) {
 		Timestamp startTs = Timestamp.valueOf(start.atStartOfDay());
 		Timestamp endTs = Timestamp.valueOf(end.atTime(23, 59, 59));
 		Map<String, Integer> result = new HashMap<>();
 		switch (type) {
 			case "ADMISSION":
-				addMonthly(result, nrcAdmissionRepository.countAdmissionsByMonth(districtId, startTs, endTs));
+				addMonthly(result, nrcAdmissionRepository.countAdmissionsByMonth(districtId, onlyHospitalId, startTs, endTs));
 				break;
 			case "DISCHARGE":
-				addMonthly(result, nrcDischargeRepository.countDischargesByMonth(districtId, startTs, endTs));
+				addMonthly(result, nrcDischargeRepository.countDischargesByMonth(districtId, onlyHospitalId, startTs, endTs));
 				break;
 			case "FOLLOWUP":
-				addMonthly(result, nrcFollowupRepository.countFollowupVisitsByMonth(districtId, start, end));
+				addMonthly(result, nrcFollowupRepository.countFollowupVisitsByMonth(districtId, onlyHospitalId, start, end));
 				break;
 			case "INPATIENTCARE":
 				for (LocalDate monthStart = start.withDayOfMonth(1); !monthStart.isAfter(end); monthStart = monthStart.plusMonths(1)) {
 					LocalDate monthEnd = monthStart.plusMonths(1).minusDays(1);
-					result.merge(monthKey(monthStart), activeAdmissionsCount(districtId, monthStart, monthEnd), Integer::sum);
+					result.merge(monthKey(monthStart), activeAdmissionsCount(districtId, onlyHospitalId, monthStart, monthEnd), Integer::sum);
 				}
 				break;
 			case "ALL":
@@ -783,9 +811,9 @@ public class NrcAnalyticsService {
 				// Sum of flow events (admissions+discharges+followup visits) - deliberately excludes
 				// INPATIENTCARE, which is a stock/census measure, not a flow event; summing the two
 				// would double-count the same children and misrepresent "All" activity.
-				addMonthly(result, nrcAdmissionRepository.countAdmissionsByMonth(districtId, startTs, endTs));
-				addMonthly(result, nrcDischargeRepository.countDischargesByMonth(districtId, startTs, endTs));
-				addMonthly(result, nrcFollowupRepository.countFollowupVisitsByMonth(districtId, start, end));
+				addMonthly(result, nrcAdmissionRepository.countAdmissionsByMonth(districtId, onlyHospitalId, startTs, endTs));
+				addMonthly(result, nrcDischargeRepository.countDischargesByMonth(districtId, onlyHospitalId, startTs, endTs));
+				addMonthly(result, nrcFollowupRepository.countFollowupVisitsByMonth(districtId, onlyHospitalId, start, end));
 				break;
 		}
 		return result;
@@ -798,8 +826,8 @@ public class NrcAnalyticsService {
 		}
 	}
 
-	private int activeAdmissionsCount(Integer districtId, LocalDate monthStart, LocalDate monthEnd) {
-		List<Integer> hIds = new ArrayList<>(hospitalToDistrictMap(districtsInScope(districtId)).keySet());
+	private int activeAdmissionsCount(Integer districtId, Integer onlyHospitalId, LocalDate monthStart, LocalDate monthEnd) {
+		List<Integer> hIds = new ArrayList<>(hospitalToDistrictMap(districtsInScope(districtId), onlyHospitalId).keySet());
 		if (hIds.isEmpty()) return 0;
 		Timestamp startTs = Timestamp.valueOf(monthStart.atStartOfDay());
 		Timestamp endTs = Timestamp.valueOf(monthEnd.atTime(23, 59, 59));

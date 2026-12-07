@@ -47,15 +47,18 @@ public interface NrcDischargeRepository extends JpaRepository<NrcDischarge, Inte
 
 	/**
 	 * Forecast page: discharges per calendar month in [start,end], optionally
-	 * scoped to one district (same nrc_admission/nr.hospital join as every
-	 * other discharge query here). Each row is [year, month, count].
+	 * scoped to one district and/or one hospital (same nrc_admission/
+	 * nr.hospital join as every other discharge query here; hospitalId is
+	 * how a HOSPITAL_USER's forecast is scoped to just their own hospital
+	 * instead of their whole district). Each row is [year, month, count].
 	 */
 	@Query(value = "select year(d.discharge_date) as yr, month(d.discharge_date) as mo, count(*) as cnt "
 			+ "from nr.nrc_discharge d join nr.nrc_admission a on a.case_id = d.case_id join nr.hospital h on h.h_id = a.h_id "
 			+ "where d.discharge_date between :start and :end "
 			+ "and (:districtId is null or h.district_id = :districtId) "
+			+ "and (:hospitalId is null or a.h_id = :hospitalId) "
 			+ "group by year(d.discharge_date), month(d.discharge_date)",
 			nativeQuery = true)
-	List<Object[]> countDischargesByMonth(@Param("districtId") Integer districtId,
+	List<Object[]> countDischargesByMonth(@Param("districtId") Integer districtId, @Param("hospitalId") Integer hospitalId,
 			@Param("start") Timestamp start, @Param("end") Timestamp end);
 }

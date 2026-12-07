@@ -8,10 +8,9 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.hfw.nrc.repository.FollowupRepository;
 import com.hfw.nrc.repository.HospitalRepository;
 import com.hfw.nrc.repository.NrcAdmissionRepository;
-import com.hfw.nrc.repository.NrcHrRepository;
+import com.hfw.nrc.repository.NrcFollowupRepository;
 
 /**
  * Backs the NRC Data Dashboard's 5 cards. New module - no equivalent existed
@@ -31,9 +30,9 @@ import com.hfw.nrc.repository.NrcHrRepository;
 @Service
 public class DashboardService {
 
-	@Autowired private FollowupRepository followupRepository;
+	@Autowired private NrcFollowupRepository followupRepository;
 	@Autowired private HospitalRepository hospitalRepository;
-	@Autowired private NrcHrRepository hrRepository;
+	@Autowired private NrcHrPostService hrPostService;
 	@Autowired private NrcAdmissionRepository nrcAdmissionRepository;
 
 	public Map<String, Object> getDashboardSummary(boolean isAdmin, Integer hospitalId, Integer month, Integer year) {
@@ -43,20 +42,23 @@ public class DashboardService {
 		// nr.case_details - case_details stopped receiving new admissions
 		// once the consolidated module shipped (nrc_admission was backfilled
 		// with its full history, so nothing is lost by switching over).
-		// Stage 6: HR card now reads nr.nrc_hr, not nr.hospital_details -
-		// same cutover, plus this now includes MSW (see NrcHrRepository's
-		// sumHrRecruitedAndSanctioned javadoc).
+		// Stage 6: HR card now reads live NrcHrPost/NrcHrSanctioned totals via
+		// NrcHrPostService#getRecruitedAndSanctionedTotals, not the dead
+		// nr.nrc_hr monthly-aggregate table (nothing has written to it since
+		// the HR module moved to the per-post approval workflow - see that
+		// method's own javadoc). Not month/year scoped, unlike the other
+		// cards - HR is current live staffing, not a historical report.
 		if (isAdmin) {
 			result.put("hospitals", levelCounts(hospitalRepository.countHospitalsByLevel()));
 			result.put("inpatient", levelCounts(nrcAdmissionRepository.countInpatientsByLevel(null, month, year)));
 			result.put("discharge", levelCounts(nrcAdmissionRepository.countDischargesByLevel(null, month, year)));
 			result.put("followup", levelCounts(followupRepository.countFollowupPatientsByLevel(null, month, year)));
-			result.put("hr", hrCounts(hrRepository.sumHrRecruitedAndSanctioned(null, month, year)));
+			result.put("hr", hrPostService.getRecruitedAndSanctionedTotals(null));
 		} else {
 			result.put("inpatient", singleCount(nrcAdmissionRepository.countInpatientsByLevel(hospitalId, month, year)));
 			result.put("discharge", singleCount(nrcAdmissionRepository.countDischargesByLevel(hospitalId, month, year)));
 			result.put("followup", singleCount(followupRepository.countFollowupPatientsByLevel(hospitalId, month, year)));
-			result.put("hr", hrCounts(hrRepository.sumHrRecruitedAndSanctioned(hospitalId, month, year)));
+			result.put("hr", hrPostService.getRecruitedAndSanctionedTotals(hospitalId));
 		}
 
 		return result;
@@ -86,18 +88,5 @@ public class DashboardService {
 			total += ((Number) row[1]).longValue();
 		}
 		return total;
-	}
-
-	private Map<String, Object> hrCounts(List<Object[]> rows) {
-		Map<String, Object> out = new HashMap<>();
-		if (rows.isEmpty() || rows.get(0)[0] == null) {
-			out.put("recruited", 0L);
-			out.put("sanctioned", 0L);
-		} else {
-			Object[] row = rows.get(0);
-			out.put("recruited", row[0] != null ? ((Number) row[0]).longValue() : 0L);
-			out.put("sanctioned", row[1] != null ? ((Number) row[1]).longValue() : 0L);
-		}
-		return out;
 	}
 }

@@ -264,16 +264,28 @@ public class NrcHrPostService {
 		entity.setSubmittedBy(principal.getUsername());
 		entity.setSubmittedDate(LocalDateTime.now());
 
-		// Every NRC HR submission requires admin approval - unlike KABHI, NRC's
-		// admin has no hospital of their own, so there is no "own team,
-		// auto-approve" case here.
+		// Every NRC HR submission requires RCHO approval (their district's
+		// RCHO, the sole and final tier) - unlike KABHI, NRC's admin has no
+		// hospital of their own, so there is no "own team, auto-approve" case
+		// here, and no second admin sign-off tier either (see rchoApprove).
 		entity.setApprovalStatus("PENDING");
 		entity.setCurrent(false);
 
 		return hrRepo.save(entity);
 	}
 
-	/** RCHO tier: first review, moves PENDING -> RCHO_APPROVED. Does not flip isCurrent - only the final admin APPROVED does that. */
+	/**
+	 * RCHO tier is now the sole, final approval step for every HR submission
+	 * (district/taluka/PHC/CHC alike) - per the user's explicit instruction,
+	 * no second admin sign-off is required once the district RCHO approves.
+	 * This now does what the admin's approve() used to do (deactivate the
+	 * previous occupant of this slot, mark this row current/APPROVED)
+	 * directly, instead of parking at an intermediate "RCHO_APPROVED" status
+	 * that waited for a separate admin action. approve()/reject()/getPending()
+	 * below are left in place (admin override capability for any
+	 * already-RCHO_APPROVED row from before this change) but are no longer
+	 * part of the normal flow - nothing new ever reaches that status.
+	 */
 	public NrcHrPost rchoApprove(int hrPostId, NrcUserPrincipal rcho) {
 		Integer districtId = districtIdForRcho(rcho);
 		if (districtId == null) {
@@ -287,9 +299,25 @@ public class NrcHrPostService {
 		if (!"PENDING".equals(row.getApprovalStatus())) {
 			throw new IllegalStateException("Only pending submissions can be reviewed.");
 		}
-		row.setApprovalStatus("RCHO_APPROVED");
+
+		List<NrcHrPost> currentRows = hrRepo.findByHIdAndDesignationAndIsCurrentTrue(row.getHId(), row.getDesignation());
+		for (NrcHrPost prev : currentRows) {
+			if (prev.getSlotNo() == row.getSlotNo()) {
+				prev.setCurrent(false);
+				hrRepo.save(prev);
+			}
+		}
+
+		row.setApprovalStatus("APPROVED");
 		row.setRchoApprovedBy(rcho.getUsername());
 		row.setRchoApprovedDate(LocalDateTime.now());
+		// Reuse the same approvedBy/approvedDate columns the (now-bypassed)
+		// admin tier used to set - this IS the final approval now, so any
+		// existing display/report code reading "who/when approved" still
+		// gets a sensible answer instead of null.
+		row.setApprovedBy(rcho.getUsername());
+		row.setApprovedDate(LocalDateTime.now());
+		row.setCurrent(true);
 		return hrRepo.save(row);
 	}
 
@@ -596,6 +624,80 @@ public class NrcHrPostService {
 		result.put("totalWorking", totalWorking);
 		result.put("totalVacant", totalVacant);
 		result.put("asOfDate", LocalDate.now().toString());
+		return result;
+	}
+
+	/**
+	 * NRC Data Dashboard's "HR" card. Mirrors getCumulativeTable/
+	 * getHospitalTable's own working/sanctioned totals computation (current
+	 * APPROVED+non-vacant NrcHrPost rows vs NrcHrSanctioned) - DashboardService
+	 * used to read the old, dead nr.nrc_hr monthly-aggregate table instead
+	 * (a Stage 6 migration gap: nothing has written to nr.nrc_hr since the
+	 * HR module moved to this per-post approval workflow), so the card
+	 * always showed 0/blank regardless of real approved HR data. No month/
+	 * year scoping here, unlike the admission/discharge/followup cards -
+	 * "working" is current live staffing, not a historical monthly report,
+	 * same as getHospitalTable/getCumulativeTable above.
+	 */
+	public Map<String, Object> getRecruitedAndSanctionedTotals(Integer hospitalId) {
+		List<Hospital> hospitals = hospitalId != null
+				? hospitalRepo.findById(hospitalId).map(List::of).orElse(List.of())
+				: hospitalRepo.findAll();
+
+		int totalSanctioned = 0, totalWorking = 0;
+		for (Hospital h : hospitals) {
+			for (String designation : DESIGNATIONS) {
+				totalSanctioned += getSanctionedCount(h.getHId(), designation);
+				List<NrcHrPost> current = hrRepo.findByHIdAndDesignationAndIsCurrentTrue(h.getHId(), designation);
+				totalWorking += (int) current.stream().filter(r -> !isVacantStatus(r.getEmploymentStatus())).count();
+			}
+		}
+
+		Map<String, Object> result = new LinkedHashMap<>();
+		result.put("recruited", (long) totalWorking);
+		result.put("sanctioned", (long) totalSanctioned);
+		return result;
+	}
+
+	/**
+	 * Bulk working+sanctioned per (hospital, designation), for NrcAnalyticsService's
+	 * HR Staffing/Gauge charts - those used to read a dead pre-NrcHrPost
+	 * snapshot table (nr.hospital_details) that nothing has written to since
+	 * this per-post-approval workflow replaced it, so an approved post never
+	 * showed up there. Every (hId, designation) pair in hIds x DESIGNATIONS
+	 * is present in the result, defaulting to [working=0, sanctioned=1] -
+	 * the same default getSanctionedCount lazily seeds on first read, but
+	 * applied here in Java with zero DB writes (looping the real
+	 * seed-on-read method over every hospital/designation in a district or
+	 * statewide analytics view would fire hundreds of insert statements just
+	 * from loading a chart). Returns hId -> designation -> [working, sanctioned].
+	 */
+	public Map<Integer, Map<String, int[]>> getWorkingAndSanctionedBulk(List<Integer> hIds) {
+		Map<Integer, Map<String, int[]>> result = new java.util.HashMap<>();
+		if (hIds.isEmpty()) {
+			return result;
+		}
+		for (Integer hId : hIds) {
+			Map<String, int[]> perDesignation = new java.util.HashMap<>();
+			for (String designation : DESIGNATIONS) {
+				perDesignation.put(designation, new int[] { 0, 1 });
+			}
+			result.put(hId, perDesignation);
+		}
+		for (Object[] r : hrRepo.countWorkingGroupedByHospitalAndDesignation(hIds)) {
+			Map<String, int[]> perDesignation = result.get(((Number) r[0]).intValue());
+			String designation = (String) r[1];
+			if (perDesignation != null && perDesignation.containsKey(designation)) {
+				perDesignation.get(designation)[0] = ((Number) r[2]).intValue();
+			}
+		}
+		for (Object[] r : sanctionedRepo.findAllByHIdIn(hIds)) {
+			Map<String, int[]> perDesignation = result.get(((Number) r[0]).intValue());
+			String designation = (String) r[1];
+			if (perDesignation != null && perDesignation.containsKey(designation)) {
+				perDesignation.get(designation)[1] = ((Number) r[2]).intValue();
+			}
+		}
 		return result;
 	}
 

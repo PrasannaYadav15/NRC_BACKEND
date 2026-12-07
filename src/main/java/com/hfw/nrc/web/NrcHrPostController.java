@@ -110,7 +110,7 @@ public class NrcHrPostController {
 			return ResponseEntity.ok(Map.of(
 					"hrPostId", saved.getHrPostId(),
 					"approvalStatus", saved.getApprovalStatus(),
-					"message", "Submitted successfully and sent for admin approval."));
+					"message", "Submitted successfully and sent for RCHO approval."));
 		} catch (Exception e) {
 			return errorResponse(e);
 		}

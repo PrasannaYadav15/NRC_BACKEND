@@ -40,4 +40,19 @@ public interface NrcHrPostRepository extends JpaRepository<NrcHrPost, Integer> {
 
 	@Query(value = "select * from nr.nrc_hr_post where h_id = :hId and designation = :designation", nativeQuery = true)
 	List<NrcHrPost> findByHIdAndDesignation(@Param("hId") int hId, @Param("designation") String designation);
+
+	/**
+	 * Bulk version of findByHIdAndDesignationAndIsCurrentTrue + the
+	 * "!isVacantStatus" filter, across every hospital in scope in one query -
+	 * backs NrcAnalyticsService#hr/hrDesignationBreakdown (HR Staffing/Gauge),
+	 * which used to read a dead pre-NrcHrPost snapshot table
+	 * (nr.hospital_details) that nothing has written to since this
+	 * per-post-approval workflow replaced it - that's why an approved post
+	 * (e.g. the Attender approval) never showed up there. Each row is
+	 * [h_id, designation, workingCount].
+	 */
+	@Query(value = "select h_id, designation, count(*) from nr.nrc_hr_post "
+			+ "where h_id in (:hIds) and is_current = 1 and employment_status <> 'Vacant' "
+			+ "group by h_id, designation", nativeQuery = true)
+	List<Object[]> countWorkingGroupedByHospitalAndDesignation(@Param("hIds") List<Integer> hIds);
 }

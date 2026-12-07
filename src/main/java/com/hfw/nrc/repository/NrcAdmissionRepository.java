@@ -213,16 +213,19 @@ public interface NrcAdmissionRepository extends JpaRepository<NrcAdmission, Inte
 
 	/**
 	 * Forecast page: admissions per calendar month in [start,end], optionally
-	 * scoped to one district (joins nr.hospital - districtId null = every
-	 * district). Each row is [year, month, count].
+	 * scoped to one district and/or one hospital (joins nr.hospital -
+	 * districtId/hospitalId null = no filter on that dimension; hospitalId is
+	 * how a HOSPITAL_USER's forecast is scoped to just their own hospital
+	 * instead of their whole district). Each row is [year, month, count].
 	 */
 	@Query(value = "select year(a.admission_date) as yr, month(a.admission_date) as mo, count(*) as cnt "
 			+ "from nr.nrc_admission a join nr.hospital h on h.h_id = a.h_id "
 			+ "where a.admission_date between :start and :end "
 			+ "and (:districtId is null or h.district_id = :districtId) "
+			+ "and (:hospitalId is null or a.h_id = :hospitalId) "
 			+ "group by year(a.admission_date), month(a.admission_date)",
 			nativeQuery = true)
-	List<Object[]> countAdmissionsByMonth(@Param("districtId") Integer districtId,
+	List<Object[]> countAdmissionsByMonth(@Param("districtId") Integer districtId, @Param("hospitalId") Integer hospitalId,
 			@Param("start") java.sql.Timestamp start, @Param("end") java.sql.Timestamp end);
 
 	/**

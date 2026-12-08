@@ -36,9 +36,21 @@ public class CaptchaService {
 
 	private static final int TTL_MS = 120_000;
 	private static final String CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O/1/I - avoids ambiguity
-	private static final int LENGTH = 5;
-	private static final int WIDTH = 160;
-	private static final int HEIGHT = 60;
+	// Security audit finding (Vulnerability Point #9, CWE-804 "Improper
+	// implementation of CAPTCHA" / guessable CAPTCHA): the original version
+	// (fixed font, fixed spacing, mild rotation only, plain white
+	// background) was readable enough by basic OCR to be solved
+	// automatically with little effort. Length bumped 5->6 and the
+	// renderer rewritten below with real anti-OCR hardening: randomized
+	// fonts/scale/spacing per character, background texture, noise lines
+	// forced through the text band, and a global sine-wave pixel warp
+	// (the single biggest OCR-defeating change - distorts character shapes
+	// non-linearly, which simple segment-and-match OCR can't normalize
+	// away the way it can a plain per-character rotation).
+	private static final int LENGTH = 6;
+	private static final int WIDTH = 200;
+	private static final int HEIGHT = 70;
+	private static final String[] FONT_NAMES = { "Serif", "SansSerif", "Monospaced" };
 
 	private final ConcurrentHashMap<String, Entry> store = new ConcurrentHashMap<>();
 	private final Random random = new Random();
@@ -108,38 +120,87 @@ public class CaptchaService {
 		g.setColor(Color.WHITE);
 		g.fillRect(0, 0, WIDTH, HEIGHT);
 
-		// noise lines
-		for (int i = 0; i < 6; i++) {
-			g.setColor(new Color(random.nextInt(200), random.nextInt(200), random.nextInt(200)));
-			g.drawLine(random.nextInt(WIDTH), random.nextInt(HEIGHT), random.nextInt(WIDTH), random.nextInt(HEIGHT));
+		// Background texture - plain white background made simple per-pixel
+		// color-threshold segmentation trivial for OCR. A faint random speckle
+		// field (light enough to stay out of the way of human reading) breaks
+		// that assumption without hurting legibility.
+		for (int i = 0; i < 220; i++) {
+			int shade = 210 + random.nextInt(40);
+			g.setColor(new Color(shade, shade, shade));
+			g.fillOval(random.nextInt(WIDTH), random.nextInt(HEIGHT), 2, 2);
 		}
 
-		g.setFont(new Font("Serif", Font.BOLD, 32));
-		int x = 15;
+		// Noise lines forced through the text's vertical band (not fully
+		// random y-range) so they actually cross character strokes instead of
+		// sitting in empty margin space where OCR can trivially ignore them.
+		for (int i = 0; i < 5; i++) {
+			g.setColor(new Color(random.nextInt(180), random.nextInt(180), random.nextInt(180)));
+			int y1 = HEIGHT / 2 - 18 + random.nextInt(36);
+			int y2 = HEIGHT / 2 - 18 + random.nextInt(36);
+			g.setStroke(new java.awt.BasicStroke(1.5f));
+			g.drawLine(0, y1, WIDTH, y2);
+		}
+
+		// Per-character: randomized font family/size/rotation/baseline and
+		// variable (occasionally overlapping) spacing - a fixed font at fixed
+		// spacing is exactly the consistency OCR engines rely on.
+		int x = 10;
 		for (char c : text.toCharArray()) {
-			g.setColor(new Color(20 + random.nextInt(100), 20 + random.nextInt(100), 20 + random.nextInt(100)));
-			int y = 40 + random.nextInt(10) - 5;
-			double angle = (random.nextDouble() - 0.5) * 0.5;
+			String fontName = FONT_NAMES[random.nextInt(FONT_NAMES.length)];
+			int fontSize = 30 + random.nextInt(8);
+			g.setFont(new Font(fontName, Font.BOLD, fontSize));
+			g.setColor(new Color(20 + random.nextInt(90), 20 + random.nextInt(90), 20 + random.nextInt(90)));
+
+			int y = HEIGHT / 2 + 10 + random.nextInt(14) - 7;
+			double angle = (random.nextDouble() - 0.5) * 0.7;
 			g.rotate(angle, x, y);
 			g.drawString(String.valueOf(c), x, y);
 			g.rotate(-angle, x, y);
-			x += 26;
-		}
 
-		// noise dots
-		for (int i = 0; i < 60; i++) {
-			g.setColor(new Color(random.nextInt(255), random.nextInt(255), random.nextInt(255)));
-			g.fillOval(random.nextInt(WIDTH), random.nextInt(HEIGHT), 2, 2);
+			x += 22 + random.nextInt(10); // variable, sometimes-tight spacing
 		}
 
 		g.dispose();
 
+		BufferedImage warped = applyWaveDistortion(image);
+
 		try {
 			ByteArrayOutputStream baos = new ByteArrayOutputStream();
-			ImageIO.write(image, "png", baos);
+			ImageIO.write(warped, "png", baos);
 			return Base64.getEncoder().encodeToString(baos.toByteArray());
 		} catch (IOException e) {
 			throw new IllegalStateException("Failed to render captcha image", e);
 		}
+	}
+
+	/**
+	 * Classic CAPTCHA hardening technique: remap every output pixel to a
+	 * sine-shifted source coordinate, so character outlines come out visibly
+	 * wavy rather than straight. This is the single most effective change
+	 * here against automated OCR - rotation/noise alone leaves character
+	 * shapes geometrically "clean" (straight strokes an OCR model is trained
+	 * on); a non-linear warp distorts the actual stroke geometry itself,
+	 * which is far harder for standard OCR pipelines to normalize away.
+	 * Amplitude/period are randomized per-image so the distortion itself
+	 * isn't a predictable, learnable pattern either.
+	 */
+	private BufferedImage applyWaveDistortion(BufferedImage src) {
+		BufferedImage out = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
+		double amplitudeX = 2.5 + random.nextDouble() * 2.0;
+		double amplitudeY = 1.5 + random.nextDouble() * 1.5;
+		double periodX = 10 + random.nextDouble() * 6;
+		double periodY = 14 + random.nextDouble() * 8;
+		double phase = random.nextDouble() * Math.PI * 2;
+
+		for (int y = 0; y < HEIGHT; y++) {
+			for (int x = 0; x < WIDTH; x++) {
+				int srcX = x + (int) Math.round(amplitudeX * Math.sin((y / periodY) + phase));
+				int srcY = y + (int) Math.round(amplitudeY * Math.sin((x / periodX) + phase));
+				srcX = Math.max(0, Math.min(WIDTH - 1, srcX));
+				srcY = Math.max(0, Math.min(HEIGHT - 1, srcY));
+				out.setRGB(x, y, src.getRGB(srcX, srcY));
+			}
+		}
+		return out;
 	}
 }

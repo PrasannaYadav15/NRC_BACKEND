@@ -42,6 +42,7 @@ import com.hfw.nrc.repository.PhcRepository;
 import com.hfw.nrc.repository.TalukaRepository;
 import com.hfw.nrc.repository.UnitRepository;
 import com.hfw.nrc.repository.WardRepository;
+import com.hfw.nrc.util.InputValidationUtils;
 import com.hfw.nrc.util.PasswordCompat;
 
 /**
@@ -366,6 +367,11 @@ public class HospitalAdminService {
 		return toDto(hospital);
 	}
 
+	/** null and "" are the same "no value" for change-detection purposes - avoids flagging a no-op edit as a change. */
+	private static String normalizeBlank(String value) {
+		return (value == null || value.trim().isEmpty()) ? null : value.trim();
+	}
+
 	@Transactional
 	public AbstractResponse updateHospital(int hId, UpdateHospitalRequestModel request) {
 		AbstractResponse response = new AbstractResponse();
@@ -374,6 +380,25 @@ public class HospitalAdminService {
 		if (hospital == null) {
 			response.setErrorCode("1");
 			response.setErrorMessage("Hospital not found");
+			return response;
+		}
+
+		// Security audit finding: this field previously accepted arbitrary
+		// garbage (e.g. "&*()_)(*&^%$#@!#$%^&*()*&^%$#@$%^&*") as a valid
+		// email with zero validation. Blank is still allowed - the field is
+		// optional - only a non-blank, malformed value is rejected.
+		// Forward-only: only enforced when the submitted value actually
+		// CHANGES from what's already stored - some real existing hospitals
+		// already have pre-existing non-email junk in this column (e.g. a
+		// bare website URL), and retroactively blocking every future edit to
+		// those hospitals (even ones that don't touch this field) until
+		// someone separately fixes the email would be a real regression, not
+		// a security win.
+		boolean emailChanged = !java.util.Objects.equals(
+				normalizeBlank(request.getEmailId()), normalizeBlank(hospital.getEmailId()));
+		if (emailChanged && !InputValidationUtils.isBlank(request.getEmailId()) && !InputValidationUtils.isValidEmail(request.getEmailId())) {
+			response.setErrorCode("1");
+			response.setErrorMessage("Please enter a valid email address");
 			return response;
 		}
 

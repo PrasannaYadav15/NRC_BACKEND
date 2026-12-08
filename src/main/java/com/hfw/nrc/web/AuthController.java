@@ -46,8 +46,19 @@ public class AuthController {
 	}
 
 	@PostMapping("/changepassword")
-	public AbstractResponse changePassword(@RequestBody ChangePasswordRequestModel request) {
-		return authService.changePassword(request);
+	public AbstractResponse changePassword(@RequestBody ChangePasswordRequestModel request, HttpServletRequest httpRequest) {
+		return authService.changePassword(request, extractBearerToken(httpRequest), clientIp(httpRequest));
+	}
+
+	/** Mirrors KABHI_BACKEND's SecurityController#extractBearerToken - needed so a
+	 * successful change can invalidate every OTHER session for this user while
+	 * keeping the current one (the token making this very request) alive. */
+	private static String extractBearerToken(HttpServletRequest request) {
+		String header = request.getHeader("Authorization");
+		if (header != null && header.startsWith("Bearer ")) {
+			return header.substring(7).trim();
+		}
+		return null;
 	}
 
 	/** X-Forwarded-For first (reverse-proxy deployments), falling back to the raw socket address. */

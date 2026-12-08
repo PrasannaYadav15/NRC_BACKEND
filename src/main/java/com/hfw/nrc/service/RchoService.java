@@ -26,6 +26,7 @@ import com.hfw.nrc.repository.DistrictRepository;
 import com.hfw.nrc.repository.HospitalRepository;
 import com.hfw.nrc.repository.NrcUserRepository;
 import com.hfw.nrc.repository.RchoRepository;
+import com.hfw.nrc.util.InputValidationUtils;
 import com.hfw.nrc.util.PasswordCompat;
 
 /**
@@ -123,6 +124,9 @@ public class RchoService {
 		if (rchoRepository.findByDistrictId(req.getDistrictId()).isPresent()) {
 			throw new IllegalStateException("This district already has an RCHO. Use Edit instead.");
 		}
+		if (!InputValidationUtils.isBlank(req.getRchoName()) && !InputValidationUtils.isSafeName(req.getRchoName())) {
+			throw new IllegalArgumentException("RCHO Name may only contain letters, numbers, spaces, and . , ' ( ) / - (max 150 characters).");
+		}
 		District district = districtRepository.findById((long) req.getDistrictId())
 				.orElseThrow(() -> new NoSuchElementException("District not found."));
 		String rchoName = (req.getRchoName() == null || req.getRchoName().trim().isEmpty())
@@ -141,6 +145,9 @@ public class RchoService {
 	/** Edit RCHO form submit - renames only; district/login are fixed at creation time. */
 	@Transactional
 	public void update(int rchoId, String newName) {
+		if (InputValidationUtils.isBlank(newName) || !InputValidationUtils.isSafeName(newName)) {
+			throw new IllegalArgumentException("RCHO Name may only contain letters, numbers, spaces, and . , ' ( ) / - (max 150 characters).");
+		}
 		Rcho rcho = rchoRepository.findById(rchoId).orElseThrow(() -> new NoSuchElementException("RCHO not found."));
 		rcho.setRchoName(newName);
 		rcho.setLastUpdatedOn(new Timestamp(System.currentTimeMillis()));

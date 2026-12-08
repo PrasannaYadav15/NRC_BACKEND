@@ -19,16 +19,21 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import io.jsonwebtoken.Claims;
 
 /**
- * Modeled on com.hfw.kabhi.util.JwtRequestFilter, minus KABHI's
- * UserSessionManager single-active-session ("kicked out") enforcement -
- * that ceremony has no equivalent in either source app and was deliberately
- * dropped as out-of-scope overhead for NRC.
+ * Modeled on com.hfw.kabhi.util.JwtRequestFilter. Previously dropped KABHI's
+ * UserSessionManager single-active-session ("kicked out") enforcement as
+ * out-of-scope overhead for NRC - now added back in per explicit request to
+ * match KABHI's change-password/session module exactly (session
+ * invalidation on password change/admin reset needs this check to actually
+ * do anything).
  */
 @Component
 public class JwtRequestFilter extends OncePerRequestFilter {
 
 	@Autowired
 	private JwtTokenGenerator jwtTokenGenerator;
+
+	@Autowired
+	private UserSessionManager sessionManager;
 
 	@Override
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
@@ -58,6 +63,10 @@ public class JwtRequestFilter extends OncePerRequestFilter {
 			try {
 				String token = header.substring(7).trim();
 				Claims claims = jwtTokenGenerator.verifyToken(token);
+
+				if (!sessionManager.isTokenValid(token)) {
+					throw new Exception("Session terminated");
+				}
 
 				if (SecurityContextHolder.getContext().getAuthentication() == null) {
 					String role = claims.get("role", String.class);

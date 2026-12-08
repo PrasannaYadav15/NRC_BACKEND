@@ -74,6 +74,24 @@ public class NrcUser {
 	@Column(name = "must_change_password")
 	private boolean mustChangePassword;
 
+	// Password-history + change-lockout columns - see db/migration/V37, ported
+	// from KABHI_BACKEND's KabhiUsersEntity (PasswordChangedAt/
+	// PrevPasswordHash1/2/ChangePwdFailedAttempts/ChangePwdLockUntil).
+	@Column(name = "password_changed_at")
+	private Timestamp passwordChangedAt;
+
+	@Column(name = "prev_password_hash1")
+	private String prevPasswordHash1;
+
+	@Column(name = "prev_password_hash2")
+	private String prevPasswordHash2;
+
+	@Column(name = "change_pwd_failed_attempts")
+	private int changePwdFailedAttempts;
+
+	@Column(name = "change_pwd_lock_until")
+	private Timestamp changePwdLockUntil;
+
 	public int getuId() {
 		return uId;
 	}
@@ -189,5 +207,45 @@ public class NrcUser {
 
 	public void setMustChangePassword(boolean mustChangePassword) {
 		this.mustChangePassword = mustChangePassword;
+	}
+
+	public Timestamp getPasswordChangedAt() {
+		return passwordChangedAt;
+	}
+
+	public void setPasswordChangedAt(Timestamp passwordChangedAt) {
+		this.passwordChangedAt = passwordChangedAt;
+	}
+
+	public String getPrevPasswordHash1() {
+		return prevPasswordHash1;
+	}
+
+	public void setPrevPasswordHash1(String prevPasswordHash1) {
+		this.prevPasswordHash1 = prevPasswordHash1;
+	}
+
+	public String getPrevPasswordHash2() {
+		return prevPasswordHash2;
+	}
+
+	public void setPrevPasswordHash2(String prevPasswordHash2) {
+		this.prevPasswordHash2 = prevPasswordHash2;
+	}
+
+	public int getChangePwdFailedAttempts() {
+		return changePwdFailedAttempts;
+	}
+
+	public void setChangePwdFailedAttempts(int changePwdFailedAttempts) {
+		this.changePwdFailedAttempts = changePwdFailedAttempts;
+	}
+
+	public Timestamp getChangePwdLockUntil() {
+		return changePwdLockUntil;
+	}
+
+	public void setChangePwdLockUntil(Timestamp changePwdLockUntil) {
+		this.changePwdLockUntil = changePwdLockUntil;
 	}
 }

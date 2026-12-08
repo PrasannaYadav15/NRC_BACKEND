@@ -104,7 +104,12 @@ public class CaptchaService {
 		if (entry == null || System.currentTimeMillis() > entry.expiresAt) {
 			return false;
 		}
-		return entry.answer.equalsIgnoreCase(answer.trim());
+		// Case-sensitive on purpose (user explicit request): the rendered
+		// text is always uppercase (CHARS is uppercase-only), so an
+		// equalsIgnoreCase check let "nbh3n3" pass for a rendered "NBH3N3" -
+		// weakens the captcha by silently widening the accepted answer set
+		// beyond what's actually shown.
+		return entry.answer.equals(answer.trim());
 	}
 
 	private void purgeExpired() {

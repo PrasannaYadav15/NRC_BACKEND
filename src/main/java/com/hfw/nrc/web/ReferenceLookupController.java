@@ -121,15 +121,4 @@ public class ReferenceLookupController {
 		return ResponseEntity.status(HttpStatus.OK).body(generalConfigService.getAllTaluks(districtId, includeHospitals));
 	}
 
-	/** NRC Hospital Registration form's PHC dropdown, cascading off Taluka. */
-	@GetMapping("/getallphcs")
-	public ResponseEntity<AbstractResponse> getAllPhcs(@RequestParam(required = false) Integer talukaId) {
-		return ResponseEntity.status(HttpStatus.OK).body(generalConfigService.getAllPhcs(talukaId));
-	}
-
-	/** NRC Hospital Registration form's CHC dropdown, cascading off Taluka. */
-	@GetMapping("/getallchcs")
-	public ResponseEntity<AbstractResponse> getAllChcs(@RequestParam(required = false) Integer talukaId) {
-		return ResponseEntity.status(HttpStatus.OK).body(generalConfigService.getAllChcs(talukaId));
-	}
 }

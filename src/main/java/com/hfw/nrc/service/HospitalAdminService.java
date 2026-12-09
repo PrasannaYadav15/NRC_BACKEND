@@ -15,12 +15,10 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.hfw.nrc.domain.Chc;
 import com.hfw.nrc.domain.District;
 import com.hfw.nrc.domain.Hospital;
 import com.hfw.nrc.domain.HospitalDetail;
 import com.hfw.nrc.domain.NrcUser;
-import com.hfw.nrc.domain.Phc;
 import com.hfw.nrc.domain.Taluka;
 import com.hfw.nrc.domain.Unit;
 import com.hfw.nrc.domain.Ward;
@@ -82,7 +80,7 @@ public class HospitalAdminService {
 
 	private static final Pattern HCODE_SEQ_PATTERN = Pattern.compile("^[DT]NRC-(\\d+)$", Pattern.CASE_INSENSITIVE);
 
-	/** Server-computed Hospital Code/Name/Username/Password + level - the client only ever sends District/Taluka/PHC-or-CHC selections, never these values (see NRC Hospital Registration redesign plan). */
+	/** Server-computed Hospital Code/Name/Username/Password + level - the client only ever sends District/Taluka selections, never these values (see NRC Hospital Registration redesign plan). */
 	private static class GeneratedIdentity {
 		String hCode, name, username, password, hospitalLevel;
 	}
@@ -115,8 +113,8 @@ public class HospitalAdminService {
 	 * this preview existing to go stale between keystrokes and the real
 	 * submit is a cosmetic risk, not a correctness one.
 	 */
-	public HospitalCreatedDto previewIdentity(int districtId, Integer talukaId, Integer phcId, Integer chcId) {
-		GeneratedIdentity id = generateIdentity(districtId, talukaId, phcId, chcId);
+	public HospitalCreatedDto previewIdentity(int districtId, Integer talukaId) {
+		GeneratedIdentity id = generateIdentity(districtId, talukaId);
 		HospitalCreatedDto dto = new HospitalCreatedDto();
 		dto.setHCode(id.hCode);
 		dto.setName(id.name);
@@ -125,56 +123,41 @@ public class HospitalAdminService {
 		return dto;
 	}
 
-	private GeneratedIdentity generateIdentity(int districtId, Integer talukaId, Integer phcId, Integer chcId) {
-		if (phcId != null && chcId != null) {
-			throw new IllegalArgumentException("A hospital can be registered under a PHC or a CHC, not both.");
-		}
+	private GeneratedIdentity generateIdentity(int districtId, Integer talukaId) {
 		District district = districtRepository.findById((long) districtId)
 				.orElseThrow(() -> new IllegalArgumentException("Invalid district."));
 
 		boolean isTaluka = talukaId != null;
 		String prefix = isTaluka ? "T" : "D";
 		String placeName;
-		String nameSuffix = "";
 		if (!isTaluka) {
 			placeName = district.getDistrictName();
-		} else if (phcId != null) {
-			Phc phc = phcRepository.findById(phcId).orElseThrow(() -> new IllegalArgumentException("Invalid PHC."));
-			placeName = phc.getPhcName();
-			nameSuffix = "(PHC)";
-		} else if (chcId != null) {
-			Chc chc = chcRepository.findById(chcId).orElseThrow(() -> new IllegalArgumentException("Invalid CHC."));
-			placeName = chc.getChcName();
-			nameSuffix = "(CHC)";
 		} else {
 			Taluka taluka = talukaRepository.findById(talukaId).orElseThrow(() -> new IllegalArgumentException("Invalid taluka."));
 			placeName = taluka.getTalukaName();
 		}
 
 		// Hard server-side duplicate check - the frontend already disables
-		// taken PHC/CHC options and the already-registered District/Taluka
-		// level (GeneralConfigService#getAllDistricts/getAllTaluks's
+		// the already-registered District/Taluka level
+		// (GeneralConfigService#getAllDistricts/getAllTaluks's
 		// hasExactLevelNrc), but this is the actual point of truth, not just
 		// a UI nicety (e.g. two admins racing the same form, or a client
 		// that skipped the check). Reuses the same existing-hospital row to
-		// name it back to the user, not a generic "duplicate" message.
+		// name it back to the user, not a generic "duplicate" message. Only
+		// matches against existing PLAIN taluka-level hospitals (phcId/chcId
+		// both null) - legacy PHC/CHC-linked hospitals (see V26) don't block
+		// a new plain Taluka NRC registration; reconciling those is a
+		// separate data-cleanup effort, not this form's concern.
 		for (Hospital existing : hospitalRepository.findByDistrictId(districtId)) {
 			if (!isTaluka && "DISTRICT".equals(existing.getHospitalLevel())) {
 				throw new IllegalArgumentException(
 						"An NRC hospital already exists for " + district.getDistrictName() + " district: " + existing.getName() + ".");
 			}
-			if (isTaluka && talukaId.equals(existing.getTalukaId())) {
-				if (phcId != null && phcId.equals(existing.getPhcId())) {
-					throw new IllegalArgumentException("An NRC hospital is already registered under this PHC: " + existing.getName() + ".");
-				}
-				if (chcId != null && chcId.equals(existing.getChcId())) {
-					throw new IllegalArgumentException("An NRC hospital is already registered under this CHC: " + existing.getName() + ".");
-				}
-				if (phcId == null && chcId == null && existing.getPhcId() == null && existing.getChcId() == null
-						&& "TALUKA".equals(existing.getHospitalLevel())) {
-					throw new IllegalArgumentException(
-							"An NRC hospital already exists for " + placeName + " taluka: " + existing.getName() + ".");
-				}
+			if (isTaluka && talukaId.equals(existing.getTalukaId())
+					&& existing.getPhcId() == null && existing.getChcId() == null
+					&& "TALUKA".equals(existing.getHospitalLevel())) {
+				throw new IllegalArgumentException(
+						"An NRC hospital already exists for " + placeName + " taluka: " + existing.getName() + ".");
 			}
 		}
 
@@ -183,7 +166,7 @@ public class HospitalAdminService {
 		GeneratedIdentity id = new GeneratedIdentity();
 		id.hospitalLevel = isTaluka ? "TALUKA" : "DISTRICT";
 		id.hCode = prefix + "NRC-" + nextSeq;
-		id.name = prefix + "NRC " + placeName + nameSuffix;
+		id.name = prefix + "NRC " + placeName;
 		id.username = computeUniqueUsername(prefix + "nrc" + slug(placeName));
 		id.password = prefix + "nrc" + slug(placeName) + "@123456";
 		return id;
@@ -215,7 +198,7 @@ public class HospitalAdminService {
 		HospitalAdminDto req = commonRequest.getHospital();
 		GeneratedIdentity id;
 		try {
-			id = generateIdentity(req.getDistrictId(), req.getTalukaId(), req.getPhcId(), req.getChcId());
+			id = generateIdentity(req.getDistrictId(), req.getTalukaId());
 		} catch (IllegalArgumentException e) {
 			response.setErrorCode("1");
 			response.setErrorMessage(e.getMessage());
@@ -261,8 +244,6 @@ public class HospitalAdminService {
 		hospital.setNameShort(hospitalRequest.getNameShort());
 		hospital.setDistrictId(hospitalRequest.getDistrictId());
 		hospital.setTalukaId(hospitalRequest.getTalukaId());
-		hospital.setPhcId(hospitalRequest.getPhcId());
-		hospital.setChcId(hospitalRequest.getChcId());
 		hospital.setHospitalLevel(id.hospitalLevel);
 		hospital.setMedicalCollege(hospitalRequest.isMedicalCollege());
 		hospital.setCreatedOn(timestamp);

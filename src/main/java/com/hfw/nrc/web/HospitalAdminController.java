@@ -55,14 +55,12 @@ public class HospitalAdminController {
 	@GetMapping("/hospital/preview-identity")
 	public ResponseEntity<?> previewIdentity(
 			@RequestParam int districtId,
-			@RequestParam(required = false) Integer talukaId,
-			@RequestParam(required = false) Integer phcId,
-			@RequestParam(required = false) Integer chcId) {
+			@RequestParam(required = false) Integer talukaId) {
 		if (notAdmin()) {
 			return ResponseEntity.status(HttpStatus.FORBIDDEN).body(null);
 		}
 		try {
-			return ResponseEntity.ok(hospitalAdminService.previewIdentity(districtId, talukaId, phcId, chcId));
+			return ResponseEntity.ok(hospitalAdminService.previewIdentity(districtId, talukaId));
 		} catch (IllegalArgumentException e) {
 			return ResponseEntity.badRequest().body(java.util.Map.of("message", e.getMessage()));
 		}

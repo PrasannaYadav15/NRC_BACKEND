@@ -20,9 +20,7 @@ import com.hfw.nrc.domain.ReferredFrom;
 import com.hfw.nrc.domain.Religion;
 import com.hfw.nrc.domain.RiskCategory;
 import com.hfw.nrc.domain.SocialFactor;
-import com.hfw.nrc.domain.Chc;
 import com.hfw.nrc.domain.Hospital;
-import com.hfw.nrc.domain.Phc;
 import com.hfw.nrc.domain.Taluka;
 import com.hfw.nrc.domain.Unit;
 import com.hfw.nrc.domain.Ward;
@@ -408,78 +406,6 @@ public class GeneralConfigService {
 	 * Phase 3 controllers additionally run this through SecurityUtils so a
 	 * non-admin cannot pass someone else's userId.
 	 */
-	/**
-	 * NRC Hospital Registration form's PHC dropdown, scoped to a Taluka - already-registered PHCs are flagged so the frontend can grey them out (no two NRC hospitals under the same PHC).
-	 *
-	 * KNOWN DATA GAP (confirmed live against nr_live 2026-10-11, not a code
-	 * bug - correctly returns empty/notInitialized for these): 15 real
-	 * talukas have zero config.phc AND zero config.chc rows, so this
-	 * endpoint (and getAllChcs below) legitimately has nothing to return for
-	 * them - a PHC/CHC-linked NRC can't be registered there until someone
-	 * supplies the real facility list (Health Department HMIS/facility
-	 * registry - not something to invent here). District-level and plain
-	 * Taluka-level registration in these talukas is unaffected.
-	 *   Belagavi: Kudachi, Yemkanmardi
-	 *   Davanagere: Harappanahalli, Mayakonda
-	 *   Kalaburgi: Kalburgi Rural
-	 *   Kolar: KGF
-	 *   Koppal: Kanakagiri
-	 *   Raichur: Maski
-	 *   Ramanagara: Soluru
-	 *   Uttara Kannada: Joida
-	 *   Vijayapura: Chadchan
-	 *   Yadgir: Shorapura
-	 *   Bengaluru Urban: CV Raman Nagar, Pulikeshinagar, Mahadevapura
-	 * Also found but NOT part of this gap (unused, zero hospitals reference
-	 * them, likely stale/junk config.taluka rows predating this check -
-	 * flagged, not touched): taluka_id 113 "Bengaluru Rural" and 118
-	 * "Bengaluru Urban" (named identically to their own parent district -
-	 * not real taluk names), and taluka_id 201/202 "Kotturu"/"Vijayanagara"
-	 * under Ballari (Vijayanagara is actually its own real Karnataka
-	 * district since 2021, carved out of Ballari - these look like
-	 * pre-reorganization rows).
-	 */
-	public AbstractResponse getAllPhcs(Integer talukaId) {
-		List<Phc> list = phcRepository.findByTalukaIdOrderByPhcNameAsc(talukaId);
-		if (list.isEmpty()) {
-			return notInitialized("PHC");
-		}
-		java.util.Set<Integer> used = new java.util.HashSet<>();
-		for (Hospital h : hospitalRepository.findAll()) {
-			if (h.getPhcId() != null) {
-				used.add(h.getPhcId());
-			}
-		}
-		GenericConfigList out = new GenericConfigList();
-		for (Phc p : list) {
-			GenericConfigModel m = config(p.getPhcId(), null, p.getPhcName());
-			m.setAlreadyRegistered(used.contains(p.getPhcId()));
-			out.getGenericList().add(m);
-		}
-		return ok("Found PHC list", out);
-	}
-
-	/** Same as getAllPhcs, for CHCs - including the same KNOWN DATA GAP documented on getAllPhcs's own javadoc above (same 15 talukas, zero config.chc rows too). */
-	public AbstractResponse getAllChcs(Integer talukaId) {
-		List<Chc> list = chcRepository.findByTalukaIdOrderByChcNameAsc(talukaId);
-		if (list.isEmpty()) {
-			return notInitialized("CHC");
-		}
-		java.util.Set<Integer> used = new java.util.HashSet<>();
-		for (Hospital h : hospitalRepository.findAll()) {
-			if (h.getChcId() != null) {
-				used.add(h.getChcId());
-			}
-		}
-		GenericConfigList out = new GenericConfigList();
-		for (Chc c : list) {
-			GenericConfigModel m = config(c.getChcId(), null, c.getChcName());
-			m.setAlreadyRegistered(used.contains(c.getChcId()));
-			out.getGenericList().add(m);
-		}
-		return ok("Found CHC list", out);
-	}
-
 	public AbstractResponse getAllUnits(Integer userId) {
 		NrcUser user = nrcUserRepository.findById(userId).orElse(null);
 		if (user == null) {

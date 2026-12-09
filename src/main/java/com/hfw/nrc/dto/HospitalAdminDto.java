@@ -25,18 +25,10 @@ public class HospitalAdminDto {
 	private int districtId;
 	private Integer talukaId;
 	private String hospitalLevel;
-	private Integer phcId;
-	private Integer chcId;
 	private boolean isMedicalCollege;
-
-	public Integer getPhcId() { return phcId; }
-	public void setPhcId(Integer phcId) { this.phcId = phcId; }
 
 	public boolean isMedicalCollege() { return isMedicalCollege; }
 	public void setMedicalCollege(boolean isMedicalCollege) { this.isMedicalCollege = isMedicalCollege; }
-
-	public Integer getChcId() { return chcId; }
-	public void setChcId(Integer chcId) { this.chcId = chcId; }
 
 	@JsonProperty("hId")
 	public int getHId() { return hId; }

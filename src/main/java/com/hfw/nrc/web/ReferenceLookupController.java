@@ -107,18 +107,10 @@ public class ReferenceLookupController {
 		return ResponseEntity.status(HttpStatus.OK).body(generalConfigService.getAllDistricts());
 	}
 
-	/**
-	 * Item 3 - cascading Taluka dropdown. includeHospitals=true (In-Patient
-	 * Care/Follow-up's filter) also mixes in PHC/CHC-linked hospitals as
-	 * their own selectable entries (see GeneralConfigService#getAllTaluks);
-	 * defaults to false so the Registration form's own Taluka picker is
-	 * unaffected.
-	 */
+	/** Item 3 - cascading Taluka dropdown. */
 	@GetMapping("/getalltaluks")
-	public ResponseEntity<AbstractResponse> getAllTaluks(
-			@RequestParam(required = false) Integer districtId,
-			@RequestParam(required = false, defaultValue = "false") boolean includeHospitals) {
-		return ResponseEntity.status(HttpStatus.OK).body(generalConfigService.getAllTaluks(districtId, includeHospitals));
+	public ResponseEntity<AbstractResponse> getAllTaluks(@RequestParam(required = false) Integer districtId) {
+		return ResponseEntity.status(HttpStatus.OK).body(generalConfigService.getAllTaluks(districtId));
 	}
 
 }

@@ -30,7 +30,6 @@ import com.hfw.nrc.dto.GenericConfigModel;
 import com.hfw.nrc.repository.AdmissionCriteriaValueRepository;
 import com.hfw.nrc.repository.AdmissionTypeRepository;
 import com.hfw.nrc.repository.CasteRepository;
-import com.hfw.nrc.repository.ChcRepository;
 import com.hfw.nrc.repository.ComorbidConditionValueRepository;
 import com.hfw.nrc.repository.DistrictRepository;
 import com.hfw.nrc.repository.EducationQualificationRepository;
@@ -40,7 +39,6 @@ import com.hfw.nrc.repository.MalnutritionStatusRepository;
 import com.hfw.nrc.repository.MedicalRiskRepository;
 import com.hfw.nrc.repository.NrcUserRepository;
 import com.hfw.nrc.repository.OutcomeRepository;
-import com.hfw.nrc.repository.PhcRepository;
 import com.hfw.nrc.repository.ReferredFromRepository;
 import com.hfw.nrc.repository.ReligionRepository;
 import com.hfw.nrc.repository.RiskCategoryRepository;
@@ -95,10 +93,6 @@ public class GeneralConfigService {
 	private WardRepository wardRepository;
 	@Autowired
 	private NrcUserRepository nrcUserRepository;
-	@Autowired
-	private PhcRepository phcRepository;
-	@Autowired
-	private ChcRepository chcRepository;
 	@Autowired
 	private HospitalRepository hospitalRepository;
 
@@ -332,17 +326,14 @@ public class GeneralConfigService {
 
 	/**
 	 * Item 3 - cascading Taluka dropdown; districtId null returns every taluka
-	 * (all 110, unfiltered). When districtId IS given, also appends one entry
-	 * per PHC/CHC-linked hospital in that district (configCode="HOSPITAL",
-	 * configId=h_id instead of a taluka_id, configDesc="{facility} (PHC/CHC)")
-	 * so In-Patient Care/Follow-up's filter can narrow down to one specific
-	 * facility within a taluka, not just the whole taluka - a taluka can host
-	 * more than one hospital (a pure taluka-level one plus PHC/CHC-linked
-	 * ones), and those patients aren't otherwise distinguishable in this
-	 * dropdown. Real taluka rows keep configCode="TALUKA"; callers that only
-	 * want real taluks (e.g. the Registration form) should filter on that.
+	 * (all 110, unfiltered). Filter dropdowns that select by Taluka (In-Patient
+	 * Care/Follow-up) already match every hospital whose taluka_id falls under
+	 * the chosen taluka regardless of hospital_level (see
+	 * NrcAdmissionRepositoryImpl#searchSorted's "h.taluka_id = :talukaId"), so
+	 * a legacy PHC/CHC-linked hospital's records surface under its taluka
+	 * with no separate per-facility entry needed here.
 	 */
-	public AbstractResponse getAllTaluks(Integer districtId, boolean includeHospitals) {
+	public AbstractResponse getAllTaluks(Integer districtId) {
 		List<Taluka> list = districtId != null
 				? talukaRepository.findByDistrictIdOrderByTalukaNameAsc(districtId)
 				: talukaRepository.findAll();
@@ -355,9 +346,9 @@ public class GeneralConfigService {
 		for (Hospital h : allHospitals) {
 			if (h.getTalukaId() != null) {
 				talukasWithHospitals.add(h.getTalukaId());
-				// "Plain" = a taluka-level NRC not hosted under a specific PHC/CHC -
-				// one of these per taluka is the real duplicate to block; a taluka
-				// can still separately host any number of PHC/CHC-linked hospitals.
+				// "Plain" = a taluka-level NRC not hosted under a specific legacy
+				// PHC/CHC - one of these per taluka is the real duplicate to block;
+				// a taluka can still separately host legacy PHC/CHC-linked hospitals.
 				if ("TALUKA".equals(h.getHospitalLevel()) && h.getPhcId() == null && h.getChcId() == null) {
 					talukasWithPlainTalukaNrc.add(h.getTalukaId());
 				}
@@ -367,32 +358,12 @@ public class GeneralConfigService {
 		for (Taluka t : list) {
 			GenericConfigModel m = config(t.getTalukaId(), "TALUKA", t.getTalukaName());
 			// Same "has a created NRC hospital" meaning as getAllDistricts above -
-			// a taluka can legitimately host more than one hospital (a pure
-			// taluka-level one plus PHC/CHC-linked ones), so unlike PHC/CHC this
-			// is never used to disable an option on the Registration form, only
-			// to narrow filter dropdowns elsewhere.
+			// never used to disable an option on the Registration form, only to
+			// narrow filter dropdowns elsewhere.
 			m.setAlreadyRegistered(talukasWithHospitals.contains(t.getTalukaId()));
 			// Registration form only - see GenericConfigModel#hasExactLevelNrc's javadoc.
 			m.setHasExactLevelNrc(talukasWithPlainTalukaNrc.contains(t.getTalukaId()));
 			out.getGenericList().add(m);
-		}
-		if (districtId != null && includeHospitals) {
-			for (Hospital h : allHospitals) {
-				if (!districtId.equals(h.getDistrictId())) {
-					continue;
-				}
-				String facilityLabel = null;
-				if (h.getPhcId() != null) {
-					facilityLabel = phcRepository.findById(h.getPhcId()).map(p -> p.getPhcName() + " (PHC)").orElse(null);
-				} else if (h.getChcId() != null) {
-					facilityLabel = chcRepository.findById(h.getChcId()).map(c -> c.getChcName() + " (CHC)").orElse(null);
-				}
-				if (facilityLabel != null) {
-					GenericConfigModel m = config(h.getHId(), "HOSPITAL", facilityLabel);
-					m.setAlreadyRegistered(true);
-					out.getGenericList().add(m);
-				}
-			}
 		}
 		if (out.getGenericList().isEmpty()) {
 			return notInitialized("Taluka");

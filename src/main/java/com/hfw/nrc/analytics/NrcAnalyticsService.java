@@ -407,6 +407,25 @@ public class NrcAnalyticsService {
 			}
 		}
 
+		// "Beds Free (Now)" (Live Bed Occupancy page) - deliberately a
+		// right-now snapshot (today), independent of whatever start/end
+		// period the caller asked for (that period only governs
+		// bedOccupancyRate/admissions, both historical-average metrics,
+		// which "beds free at this exact moment" has no business matching -
+		// see the component's own explanatory comment for why these two
+		// numbers are allowed to disagree). Reuses the exact same bulk
+		// query In-Patient Care's own analytics endpoint already uses
+		// (NrcAnalyticsService#inPatientCare), just called with today as
+		// both bounds instead of a historical range.
+		Timestamp todayStart = Timestamp.valueOf(LocalDate.now().atStartOfDay());
+		Timestamp todayEnd = Timestamp.valueOf(LocalDate.now().atTime(23, 59, 59));
+		Map<Integer, Integer> activeNowByHospital = new HashMap<>();
+		if (!hIds.isEmpty()) {
+			for (Object[] r : nrcAdmissionRepository.countActiveAdmissionsGroupedByHospital(hIds, todayStart, todayEnd)) {
+				activeNowByHospital.put(((Number) r[0]).intValue(), ((Number) r[1]).intValue());
+			}
+		}
+
 		List<Map<String, Object>> rows = new ArrayList<>();
 		for (Hospital h : hospitals) {
 			Integer districtId = hospitalToDistrict.get(h.getHId());
@@ -414,6 +433,7 @@ public class NrcAnalyticsService {
 			int admissions = admissionsByHospital.getOrDefault(h.getHId(), 0);
 			BigDecimal admissionRate = beds == 0 ? BigDecimal.ZERO
 					: BigDecimal.valueOf(admissions).divide(BigDecimal.valueOf(beds), 2, RoundingMode.HALF_UP);
+			int activeNow = activeNowByHospital.getOrDefault(h.getHId(), 0);
 
 			Map<String, Object> row = new LinkedHashMap<>();
 			row.put("hospitalId", h.getHId());
@@ -423,6 +443,8 @@ public class NrcAnalyticsService {
 			row.put("admissions", admissions);
 			row.put("bedOccupancyRate", occupancyByHospital.getOrDefault(h.getHId(), BigDecimal.ZERO));
 			row.put("admissionRate", admissionRate);
+			row.put("bedsFreeNow", Math.max(0, beds - activeNow));
+			row.put("overCapacityBy", Math.max(0, activeNow - beds));
 			rows.add(row);
 		}
 		return rows;

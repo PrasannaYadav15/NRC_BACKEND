@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import com.hfw.nrc.repository.HospitalRepository;
 import com.hfw.nrc.repository.NrcAdmissionRepository;
 import com.hfw.nrc.repository.NrcFollowupRepository;
+import com.hfw.nrc.repository.RchoRepository;
 
 /**
  * Backs the NRC Data Dashboard's 5 cards. New module - no equivalent existed
@@ -34,6 +35,7 @@ public class DashboardService {
 	@Autowired private HospitalRepository hospitalRepository;
 	@Autowired private NrcHrPostService hrPostService;
 	@Autowired private NrcAdmissionRepository nrcAdmissionRepository;
+	@Autowired private RchoRepository rchoRepository;
 
 	public Map<String, Object> getDashboardSummary(boolean isAdmin, Integer hospitalId, Integer month, Integer year) {
 		Map<String, Object> result = new LinkedHashMap<>();
@@ -54,6 +56,16 @@ public class DashboardService {
 			result.put("discharge", levelCounts(nrcAdmissionRepository.countDischargesByLevel(null, month, year)));
 			result.put("followup", levelCounts(followupRepository.countFollowupPatientsByLevel(null, month, year)));
 			result.put("hr", hrPostService.getRecruitedAndSanctionedTotals(null));
+			// RCHO card - admin-only, same reasoning as "hospitals" above (a
+			// single hospital login has nothing meaningful to show here
+			// either). "Working" = RCHO logins not deactivated (is_active=1
+			// on nr.nrc_users, same flag the bulk hospital-import session
+			// used to retire stale logins) - not month/year scoped, current
+			// live staffing same as HR.
+			Map<String, Object> rcho = new HashMap<>();
+			rcho.put("working", rchoRepository.countActiveRcho());
+			rcho.put("total", rchoRepository.count());
+			result.put("rcho", rcho);
 		} else {
 			result.put("inpatient", singleCount(nrcAdmissionRepository.countInpatientsByLevel(hospitalId, month, year)));
 			result.put("discharge", singleCount(nrcAdmissionRepository.countDischargesByLevel(hospitalId, month, year)));

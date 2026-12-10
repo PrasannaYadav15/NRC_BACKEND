@@ -23,6 +23,10 @@ public interface RchoRepository extends JpaRepository<Rcho, Integer> {
 	@Query("select r from Rcho r where r.uId = :uId")
 	Optional<Rcho> findByUId(@Param("uId") int uId);
 
+	/** NRC Data Dashboard's RCHO card - how many of the RCHO logins that exist are currently active (not deactivated - see nr.nrc_users.is_active). */
+	@Query(value = "select count(*) from nr.rcho r join nr.nrc_users u on u.u_id = r.u_id where u.is_active = 1", nativeQuery = true)
+	long countActiveRcho();
+
 	/** "Rcho Data Table" list - search matches RCHO name or district name. */
 	@Query(value = "select r.* from nr.rcho r join config.district d on r.district_id = d.district_id "
 			+ "where (:search is null or :search = '' "

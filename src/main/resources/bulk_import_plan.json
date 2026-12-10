@@ -1,0 +1,2000 @@
+[
+  {
+    "type": "TALUKA",
+    "districtId": 12,
+    "talukaId": 147,
+    "facilityName": "Taluk General Hospital Harihara",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Harihara",
+    "usernameSlug": "tnrc_harihara"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 12,
+    "talukaId": 145,
+    "facilityName": "Taluk General Hospital Channagiri",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Chennagiri",
+    "usernameSlug": "tnrc_chennagiri"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 12,
+    "talukaId": 148,
+    "facilityName": "Taluk General Hospital Honnali",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Honnali",
+    "usernameSlug": "tnrc_honnali"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 12,
+    "talukaId": 46,
+    "facilityName": "Taluk General Hospital Jagaluru",
+    "action": "UPDATE",
+    "existingHId": 121,
+    "name": "TNRC Jagaluru",
+    "usernameSlug": "tnrc_jagaluru"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 26,
+    "talukaId": 92,
+    "facilityName": "General hospital",
+    "action": "UPDATE",
+    "existingHId": 84,
+    "name": "TNRC Pavagada",
+    "usernameSlug": "tnrc_pavagada"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 26,
+    "talukaId": 191,
+    "facilityName": "G.H Madhugiri,",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Madugiri",
+    "usernameSlug": "tnrc_madugiri"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 26,
+    "talukaId": 190,
+    "facilityName": "General Hospital Kunigal",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Kunigal",
+    "usernameSlug": "tnrc_kunigal"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 26,
+    "talukaId": 93,
+    "facilityName": "MCH SIRA",
+    "action": "UPDATE",
+    "existingHId": 85,
+    "name": "TNRC Sira",
+    "usernameSlug": "tnrc_sira"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 26,
+    "talukaId": 94,
+    "facilityName": "General Hospital Tiptur",
+    "action": "UPDATE",
+    "existingHId": 86,
+    "name": "TNRC Tiptur",
+    "usernameSlug": "tnrc_tiptur"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 26,
+    "talukaId": 91,
+    "facilityName": "General Hospital Koratagere",
+    "action": "UPDATE",
+    "existingHId": 83,
+    "name": "TNRC Koratagere",
+    "usernameSlug": "tnrc_koratagere"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 26,
+    "talukaId": 193,
+    "facilityName": "General Hospital Turuvekere",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Turuvekere",
+    "usernameSlug": "tnrc_turuvekere"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 26,
+    "talukaId": 189,
+    "facilityName": "General Hospital Gubbi",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Gubbi",
+    "usernameSlug": "tnrc_gubbi"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 26,
+    "talukaId": 188,
+    "facilityName": "General Hospital",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Chikkanayakanhalli",
+    "usernameSlug": "tnrc_chikkanayakanhalli"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 4,
+    "talukaId": 22,
+    "facilityName": "Government General Hospital",
+    "action": "UPDATE",
+    "existingHId": 117,
+    "name": "TNRC Nelamangala",
+    "usernameSlug": "tnrc_nelamangala"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 4,
+    "talukaId": 20,
+    "facilityName": "General Hospital",
+    "action": "UPDATE",
+    "existingHId": 42,
+    "name": "TNRC Doddaballapura",
+    "usernameSlug": "tnrc_doddaballapura"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 4,
+    "talukaId": 21,
+    "facilityName": "Taluk General Hospital",
+    "action": "UPDATE",
+    "existingHId": 116,
+    "name": "TNRC Devanahalli",
+    "usernameSlug": "tnrc_devanahalli"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 4,
+    "talukaId": 114,
+    "facilityName": "Taluk General Hospital",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Hosakote",
+    "usernameSlug": "tnrc_hosakote"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 19,
+    "talukaId": 66,
+    "facilityName": "Genaral Hospital Bangarapete",
+    "action": "UPDATE",
+    "existingHId": 65,
+    "name": "TNRC Bangarpet",
+    "usernameSlug": "tnrc_bangarpet"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 19,
+    "talukaId": 67,
+    "facilityName": "Genaral Hospital Malure",
+    "action": "UPDATE",
+    "existingHId": 66,
+    "name": "TNRC Malur",
+    "usernameSlug": "tnrc_malur"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 19,
+    "talukaId": 68,
+    "facilityName": "Genaral Hospital Mulabagilu",
+    "action": "UPDATE",
+    "existingHId": 67,
+    "name": "TNRC Mulbagal",
+    "usernameSlug": "tnrc_mulbagal"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 19,
+    "talukaId": 168,
+    "facilityName": "Genaral Hospital Srinivasapura",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Srinivasapura",
+    "usernameSlug": "tnrc_srinivasapura"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 19,
+    "talukaId": 69,
+    "facilityName": "Women And Children Hospital",
+    "action": "UPDATE",
+    "existingHId": 111,
+    "name": "TNRC KGF",
+    "usernameSlug": "tnrc_kgf"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 10,
+    "talukaId": 40,
+    "facilityName": "Taluk General Hospital, Challakere",
+    "action": "UPDATE",
+    "existingHId": 52,
+    "name": "TNRC Challakere",
+    "usernameSlug": "tnrc_challakere"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 10,
+    "talukaId": 139,
+    "facilityName": "Taluk General Hospital, Hiriyur",
+    "action": "UPDATE",
+    "existingHId": 2159,
+    "name": "TNRC Hiriyur",
+    "usernameSlug": "tnrc_hiriyur"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 10,
+    "talukaId": 41,
+    "facilityName": "Taluk General Hospital, Holalkere",
+    "action": "UPDATE",
+    "existingHId": 118,
+    "name": "TNRC Holalkere",
+    "usernameSlug": "tnrc_holalkere"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 10,
+    "talukaId": 140,
+    "facilityName": "Taluk General Hospital, Hosadurga",
+    "action": "UPDATE",
+    "existingHId": 147,
+    "name": "TNRC Hosadurga",
+    "usernameSlug": "tnrc_hosadurga"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 10,
+    "talukaId": 42,
+    "facilityName": "Taluk General Hospital, Molakalmuru",
+    "action": "UPDATE",
+    "existingHId": 119,
+    "name": "TNRC Molakalmuru",
+    "usernameSlug": "tnrc_molakalmuru"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 24,
+    "talukaId": 184,
+    "facilityName": "Taluka General Hospital",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Magadi",
+    "usernameSlug": "tnrc_magadi"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 24,
+    "talukaId": 183,
+    "facilityName": "Taluka General Hospital",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Channapatna",
+    "usernameSlug": "tnrc_channapatna"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 24,
+    "talukaId": 82,
+    "facilityName": "Taluka General Hospital",
+    "action": "UPDATE",
+    "existingHId": 73,
+    "name": "TNRC Kanakapura",
+    "usernameSlug": "tnrc_kanakapura"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 8,
+    "talukaId": 132,
+    "facilityName": "General Hospital Gudibande",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Gudibanda",
+    "usernameSlug": "tnrc_gudibanda"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 8,
+    "talukaId": 133,
+    "facilityName": "Taluk General Hospital",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Shidalaghatta",
+    "usernameSlug": "tnrc_shidalaghatta"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 8,
+    "talukaId": 35,
+    "facilityName": "GH & MCH",
+    "action": "UPDATE",
+    "existingHId": 82,
+    "name": "TNRC Gowribidanur",
+    "usernameSlug": "tnrc_gowribidanur"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 8,
+    "talukaId": 34,
+    "facilityName": "Genaral Hospital Chintamani",
+    "action": "UPDATE",
+    "existingHId": 48,
+    "name": "TNRC Chintamani",
+    "usernameSlug": "tnrc_chintamani"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 8,
+    "talukaId": 33,
+    "facilityName": "Genaral Hospital Bagepalli",
+    "action": "UPDATE",
+    "existingHId": 47,
+    "name": "TNRC Bagepalli",
+    "usernameSlug": "tnrc_bagepalli"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 25,
+    "talukaId": 85,
+    "facilityName": "SUB DIVISIONAL HOSPITAL SAGAR",
+    "action": "UPDATE",
+    "existingHId": 74,
+    "name": "TNRC Sagara",
+    "usernameSlug": "tnrc_sagara"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 25,
+    "talukaId": 84,
+    "facilityName": "Taluk General Hospital",
+    "action": "UPDATE",
+    "existingHId": 97,
+    "name": "TNRC Bhadravathi",
+    "usernameSlug": "tnrc_bhadravathi"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 25,
+    "talukaId": 186,
+    "facilityName": "General Hospital Hosanagara",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Hosanagar",
+    "usernameSlug": "tnrc_hosanagar"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 25,
+    "talukaId": 86,
+    "facilityName": "General Hospital Shikaripura",
+    "action": "UPDATE",
+    "existingHId": 98,
+    "name": "TNRC Shikaripura",
+    "usernameSlug": "tnrc_shikaripura"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 25,
+    "talukaId": 87,
+    "facilityName": "Taluk General Hospital",
+    "action": "UPDATE",
+    "existingHId": 99,
+    "name": "TNRC Soraba",
+    "usernameSlug": "tnrc_soraba"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 25,
+    "talukaId": 88,
+    "facilityName": "Sri Jayachamarajendra Taluk Hospital",
+    "action": "UPDATE",
+    "existingHId": 100,
+    "name": "TNRC Thirthahalli",
+    "usernameSlug": "tnrc_thirthahalli"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 22,
+    "talukaId": 177,
+    "facilityName": "Taluk General Hospital, Hunsuru",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Hunsur",
+    "usernameSlug": "tnrc_hunsur"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 22,
+    "talukaId": 178,
+    "facilityName": "Taluk General Hospital, K R Nagara",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Krishnarajanagara",
+    "usernameSlug": "tnrc_krishnarajanagara"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 22,
+    "talukaId": 76,
+    "facilityName": "Taluk General Hospital, Nanjangud",
+    "action": "UPDATE",
+    "existingHId": 128,
+    "name": "TNRC Nanjangudu",
+    "usernameSlug": "tnrc_nanjangudu"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 22,
+    "talukaId": 74,
+    "facilityName": "Taluk General Hospital, H D Kote",
+    "action": "UPDATE",
+    "existingHId": 71,
+    "name": "TNRC HDKote",
+    "usernameSlug": "tnrc_hdkote"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 22,
+    "talukaId": 180,
+    "facilityName": "Taluk General Hospital,T Narasipura",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Periyapatna",
+    "usernameSlug": "tnrc_periyapatna"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 22,
+    "talukaId": 75,
+    "facilityName": "Taluk General Hospital,T Narasipura",
+    "action": "UPDATE",
+    "existingHId": 127,
+    "name": "TNRC T Narasipura",
+    "usernameSlug": "tnrc_tnarasipura"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 7,
+    "talukaId": 31,
+    "facilityName": "Taluk Hospital and MCH Hospital Gundlupet",
+    "action": "UPDATE",
+    "existingHId": 46,
+    "name": "TNRC Gundlupet",
+    "usernameSlug": "tnrc_gundlupet"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 7,
+    "talukaId": 32,
+    "facilityName": "Taluk Hospital and MCH Hospital Kollegala",
+    "action": "UPDATE",
+    "existingHId": 90,
+    "name": "TNRC Kollegala",
+    "usernameSlug": "tnrc_kollegala"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 7,
+    "talukaId": 130,
+    "facilityName": "Taluka Hospital",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Yelandur",
+    "usernameSlug": "tnrc_yelandur"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 9,
+    "talukaId": 36,
+    "facilityName": "GENERAL HOSPITAL KADURU",
+    "action": "UPDATE",
+    "existingHId": 49,
+    "name": "TNRC Kadur",
+    "usernameSlug": "tnrc_kadur"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 9,
+    "talukaId": 135,
+    "facilityName": "MSDM General Hospital",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Koppa",
+    "usernameSlug": "tnrc_koppa"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 9,
+    "talukaId": 38,
+    "facilityName": "MGM Talukk General Hospital  Mudigere",
+    "action": "UPDATE",
+    "existingHId": 124,
+    "name": "TNRC Mudigere",
+    "usernameSlug": "tnrc_mudigere"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 9,
+    "talukaId": 136,
+    "facilityName": "Taluk General Hospital,  Narasimharajapura",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Narasimharajapura",
+    "usernameSlug": "tnrc_narasimharajapura"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 9,
+    "talukaId": 137,
+    "facilityName": "Talukk General Hospital Sringeri",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Shringeri",
+    "usernameSlug": "tnrc_shringeri"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 9,
+    "talukaId": 37,
+    "facilityName": "Taluk General Hospital  Tarikere",
+    "action": "UPDATE",
+    "existingHId": 50,
+    "name": "TNRC Tarikere",
+    "usernameSlug": "tnrc_tarikere"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 11,
+    "talukaId": 141,
+    "facilityName": "TALUK GENERAL HOSPITAL BANTWAL",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Bantwal",
+    "usernameSlug": "tnrc_bantwal"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 11,
+    "talukaId": 142,
+    "facilityName": "TALUK GENERAL HOSPITAL Belathangadi",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Belthangadi",
+    "usernameSlug": "tnrc_belthangadi"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 11,
+    "talukaId": 144,
+    "facilityName": "GOVT GENERAL HOSPITAL Putturu",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Puttur",
+    "usernameSlug": "tnrc_puttur"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 11,
+    "talukaId": 43,
+    "facilityName": "TALUK GENERAL HOSPITALSULYA",
+    "action": "UPDATE",
+    "existingHId": 125,
+    "name": "TNRC Sullia",
+    "usernameSlug": "tnrc_sullia"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 15,
+    "talukaId": 51,
+    "facilityName": "SRI JAYA CHAMA REJENDRA GENERAL HOSPITAL",
+    "action": "UPDATE",
+    "existingHId": 57,
+    "name": "TNRC Arsikere",
+    "usernameSlug": "tnrc_arsikere"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 15,
+    "talukaId": 159,
+    "facilityName": "GH Channarayapatna",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Channarayapatna",
+    "usernameSlug": "tnrc_channarayapatna"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 15,
+    "talukaId": 161,
+    "facilityName": "GH HOLENARASIPURA",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Holenarasipura",
+    "usernameSlug": "tnrc_holenarasipura"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 15,
+    "talukaId": 53,
+    "facilityName": "CRAWFORD GENERAL HOSPITAL SAKLESHPURA",
+    "action": "UPDATE",
+    "existingHId": 126,
+    "name": "TNRC Sakleshpur",
+    "usernameSlug": "tnrc_sakleshpur"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 15,
+    "talukaId": 157,
+    "facilityName": "TALUK GENERAL HOSPITAL ALUR",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Alur",
+    "usernameSlug": "tnrc_alur"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 15,
+    "talukaId": 158,
+    "facilityName": "GENERAL HOSPITAL ARKALGUD",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Arakalgud",
+    "usernameSlug": "tnrc_arakalgud"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 15,
+    "talukaId": 52,
+    "facilityName": "TALUK GENERAL HOSPITAL BELURU",
+    "action": "UPDATE",
+    "existingHId": 58,
+    "name": "TNRC Belur",
+    "usernameSlug": "tnrc_belur"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 18,
+    "talukaId": 64,
+    "facilityName": "General Hospital Somwarpet",
+    "action": "UPDATE",
+    "existingHId": 94,
+    "name": "TNRC Somwarpet",
+    "usernameSlug": "tnrc_somwarpet"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 18,
+    "talukaId": 65,
+    "facilityName": "General hospital Virajpet",
+    "action": "UPDATE",
+    "existingHId": 95,
+    "name": "TNRC Virajpet",
+    "usernameSlug": "tnrc_virajpet"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 21,
+    "talukaId": 172,
+    "facilityName": "Taluk General Hospital, Maddur",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Maddur",
+    "usernameSlug": "tnrc_maddur"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 21,
+    "talukaId": 73,
+    "facilityName": "Taluk General Hospital, Malavalli",
+    "action": "UPDATE",
+    "existingHId": 70,
+    "name": "TNRC Malavalli",
+    "usernameSlug": "tnrc_malavalli"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 21,
+    "talukaId": 176,
+    "facilityName": "Taluk General Hospital, Srirangapattana",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Srirangapatna",
+    "usernameSlug": "tnrc_srirangapatna"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 21,
+    "talukaId": 171,
+    "facilityName": "Taluk General Hospital, rishnarajapete",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Krishnarajpet",
+    "usernameSlug": "tnrc_krishnarajpet"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 21,
+    "talukaId": 174,
+    "facilityName": "Taluk General Hospital,  Nagamangala",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Nagamangala",
+    "usernameSlug": "tnrc_nagamangala"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 21,
+    "talukaId": 175,
+    "facilityName": "Taluk General Hospital,  Pandavapura",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Pandavapura",
+    "usernameSlug": "tnrc_pandavapura"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 27,
+    "talukaId": 95,
+    "facilityName": "Taluk General Hospital  Karkala",
+    "action": "UPDATE",
+    "existingHId": 75,
+    "name": "TNRC Karkala",
+    "usernameSlug": "tnrc_karkala"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 27,
+    "talukaId": 194,
+    "facilityName": "Taluk General Hospital  Kundapura",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Kundapura",
+    "usernameSlug": "tnrc_kundapura"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 1,
+    "talukaId": 3,
+    "facilityName": "Taluk General Hospital jamkhandi",
+    "action": "UPDATE",
+    "existingHId": 34,
+    "name": "TNRC Jamakhandi",
+    "usernameSlug": "tnrc_jamakhandi"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 1,
+    "talukaId": 4,
+    "facilityName": "GENERAL HOSPITAL",
+    "action": "UPDATE",
+    "existingHId": 131,
+    "name": "TNRC Mudhol",
+    "usernameSlug": "tnrc_mudhol"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 1,
+    "talukaId": 1,
+    "facilityName": "TALUKA GENERAL HOSPITAL BADAMI",
+    "action": "UPDATE",
+    "existingHId": 87,
+    "name": "TNRC Badami",
+    "usernameSlug": "tnrc_badami"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 1,
+    "talukaId": 112,
+    "facilityName": "Taluka Hospital Bilagi",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Bilagi",
+    "usernameSlug": "tnrc_bilagi"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 1,
+    "talukaId": 2,
+    "facilityName": "GENERAL HOSPITAL HUNGUND",
+    "action": "UPDATE",
+    "existingHId": 33,
+    "name": "TNRC Hungund",
+    "usernameSlug": "tnrc_hungund"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 3,
+    "talukaId": 13,
+    "facilityName": "Taluk General Hospital",
+    "action": "UPDATE",
+    "existingHId": 35,
+    "name": "TNRC Athani",
+    "usernameSlug": "tnrc_athani"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 3,
+    "talukaId": 119,
+    "facilityName": "TALUKA GENERAL HOSPITAL",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Bailahongala",
+    "usernameSlug": "tnrc_bailahongala"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 3,
+    "talukaId": 14,
+    "facilityName": "GENERAL HOSPITAL CHIKODI",
+    "action": "UPDATE",
+    "existingHId": 36,
+    "name": "TNRC Chikkodi",
+    "usernameSlug": "tnrc_chikkodi"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 3,
+    "talukaId": 122,
+    "facilityName": "GH Khanapur",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Kanapur",
+    "usernameSlug": "tnrc_kanapur"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 3,
+    "talukaId": 16,
+    "facilityName": "G H  Raybag",
+    "action": "UPDATE",
+    "existingHId": 38,
+    "name": "TNRC Raibhag",
+    "usernameSlug": "tnrc_raibhag"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 3,
+    "talukaId": 17,
+    "facilityName": "GH Savadatti",
+    "action": "UPDATE",
+    "existingHId": 39,
+    "name": "TNRC Saundatti",
+    "usernameSlug": "tnrc_saundatti"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 3,
+    "talukaId": 123,
+    "facilityName": "Taluka General Hospital Ramdurg",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Ramadurga",
+    "usernameSlug": "tnrc_ramadurga"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 3,
+    "talukaId": 121,
+    "facilityName": "Hukkeri  GH",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Hukkeri",
+    "usernameSlug": "tnrc_hukkeri"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 29,
+    "talukaId": 107,
+    "facilityName": "Taluk General Hospital",
+    "action": "UPDATE",
+    "existingHId": 79,
+    "name": "TNRC Indi",
+    "usernameSlug": "tnrc_indi"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 29,
+    "talukaId": 106,
+    "facilityName": "Taluk General Hospital",
+    "action": "UPDATE",
+    "existingHId": 78,
+    "name": "TNRC Bagewadi",
+    "usernameSlug": "tnrc_bagewadi"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 29,
+    "talukaId": 108,
+    "facilityName": "Taluk General Hospital",
+    "action": "UPDATE",
+    "existingHId": 80,
+    "name": "TNRC Sindagi",
+    "usernameSlug": "tnrc_sindagi"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 29,
+    "talukaId": 128,
+    "facilityName": "Taluk General Hospital",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Muddebihal",
+    "usernameSlug": "tnrc_muddebihal"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 13,
+    "talukaId": 152,
+    "facilityName": "Taluk General Hospital Kalaghatagi",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Kalaghatgi",
+    "usernameSlug": "tnrc_kalaghatgi"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 13,
+    "talukaId": 153,
+    "facilityName": "Taluk General Hospital Kundgol",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Kundgol",
+    "usernameSlug": "tnrc_kundgol"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 13,
+    "talukaId": 47,
+    "facilityName": "Taluk General Hospital Navalgund",
+    "action": "UPDATE",
+    "existingHId": 54,
+    "name": "TNRC Navalagunda",
+    "usernameSlug": "tnrc_navalagunda"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 14,
+    "talukaId": 48,
+    "facilityName": "Taluka Hospital \r\nNargund",
+    "action": "UPDATE",
+    "existingHId": 55,
+    "name": "TNRC Naragund",
+    "usernameSlug": "tnrc_naragund"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 14,
+    "talukaId": 155,
+    "facilityName": "Brundavan Circle,Taluk General Hospital Mundaragi",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Mundargi",
+    "usernameSlug": "tnrc_mundargi"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 14,
+    "talukaId": 49,
+    "facilityName": "Taluka General Hospital Ron",
+    "action": "UPDATE",
+    "existingHId": 56,
+    "name": "TNRC Ron",
+    "usernameSlug": "tnrc_ron"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 14,
+    "talukaId": 50,
+    "facilityName": "TALUKA GENERAL \r\nHOSPITAL\r\nSHIRAHATTI",
+    "action": "UPDATE",
+    "existingHId": 133,
+    "name": "TNRC Shirahatti",
+    "usernameSlug": "tnrc_shirahatti"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 16,
+    "talukaId": 56,
+    "facilityName": "Taluka General Hospital Ranebennur",
+    "action": "UPDATE",
+    "existingHId": 61,
+    "name": "TNRC Ranebennur",
+    "usernameSlug": "tnrc_ranebennur"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 16,
+    "talukaId": 54,
+    "facilityName": "Taluka General Hospital Byadagi",
+    "action": "UPDATE",
+    "existingHId": 59,
+    "name": "TNRC Byadagi",
+    "usernameSlug": "tnrc_byadagi"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 16,
+    "talukaId": 162,
+    "facilityName": "Taluka General Hospital Hanagal",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Hanagal",
+    "usernameSlug": "tnrc_hanagal"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 16,
+    "talukaId": 164,
+    "facilityName": "Taluka General Hospital Savanur",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Savanoor",
+    "usernameSlug": "tnrc_savanoor"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 16,
+    "talukaId": 55,
+    "facilityName": "Taluka General Hospital Hirekerur",
+    "action": "UPDATE",
+    "existingHId": 60,
+    "name": "TNRC Hirekeruru",
+    "usernameSlug": "tnrc_hirekeruru"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 16,
+    "talukaId": 165,
+    "facilityName": "Taluka General Hospital Shiggaon",
+    "action": "UPDATE",
+    "existingHId": 146,
+    "name": "TNRC Shiggaon",
+    "usernameSlug": "tnrc_shiggaon"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 28,
+    "talukaId": 104,
+    "facilityName": "Pandit General Hospital, Sirsi",
+    "action": "UPDATE",
+    "existingHId": 107,
+    "name": "TNRC Sirsi",
+    "usernameSlug": "tnrc_sirsi"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 28,
+    "talukaId": 100,
+    "facilityName": "Taluk Hospital Joida",
+    "action": "UPDATE",
+    "existingHId": 105,
+    "name": "TNRC Joida",
+    "usernameSlug": "tnrc_joida"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 28,
+    "talukaId": 97,
+    "facilityName": "Taluk Hospital Bhatkal",
+    "action": "UPDATE",
+    "existingHId": 102,
+    "name": "TNRC Bhatkal",
+    "usernameSlug": "tnrc_bhatkal"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 28,
+    "talukaId": 101,
+    "facilityName": "Taluk Hospital Kumta",
+    "action": "UPDATE",
+    "existingHId": 76,
+    "name": "TNRC Kumta",
+    "usernameSlug": "tnrc_kumta"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 28,
+    "talukaId": 96,
+    "facilityName": "Taluk Hospital Ankola",
+    "action": "UPDATE",
+    "existingHId": 101,
+    "name": "TNRC Ankola",
+    "usernameSlug": "tnrc_ankola"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 28,
+    "talukaId": 98,
+    "facilityName": "Taluk Hospital Haliyal",
+    "action": "UPDATE",
+    "existingHId": 103,
+    "name": "TNRC Haliyal",
+    "usernameSlug": "tnrc_haliyal"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 28,
+    "talukaId": 99,
+    "facilityName": "Taluk Hospital Honnavar",
+    "action": "UPDATE",
+    "existingHId": 104,
+    "name": "TNRC Honnavar",
+    "usernameSlug": "tnrc_honnavar"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 28,
+    "talukaId": 102,
+    "facilityName": "Taluk Hospital Mundgod",
+    "action": "UPDATE",
+    "existingHId": 77,
+    "name": "TNRC Mundgod",
+    "usernameSlug": "tnrc_mundgod"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 28,
+    "talukaId": 103,
+    "facilityName": "Taluk Hospital Siddapur",
+    "action": "UPDATE",
+    "existingHId": 106,
+    "name": "TNRC Siddapur",
+    "usernameSlug": "tnrc_siddapur"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 28,
+    "talukaId": 105,
+    "facilityName": "Taluk Hospital Yellapur",
+    "action": "UPDATE",
+    "existingHId": 108,
+    "name": "TNRC Yellapur",
+    "usernameSlug": "tnrc_yellapur"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 2,
+    "talukaId": 12,
+    "facilityName": "GGH Sandur",
+    "action": "UPDATE",
+    "existingHId": 138,
+    "name": "TNRC Sanduru",
+    "usernameSlug": "tnrc_sanduru"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 2,
+    "talukaId": 9,
+    "facilityName": "GGH Siruguppa",
+    "action": "UPDATE",
+    "existingHId": 135,
+    "name": "TNRC Siruguppa",
+    "usernameSlug": "tnrc_siruguppa"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 6,
+    "talukaId": 27,
+    "facilityName": "Govt. General Hospital Aurad B Tahsil Office Road Aurad B 585326",
+    "action": "UPDATE",
+    "existingHId": 43,
+    "name": "TNRC Aurad",
+    "usernameSlug": "tnrc_aurad"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 6,
+    "talukaId": 29,
+    "facilityName": "Govt General Hospital Basavakalyan.",
+    "action": "UPDATE",
+    "existingHId": 89,
+    "name": "TNRC Basavakalyana",
+    "usernameSlug": "tnrc_basavakalyana"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 6,
+    "talukaId": 28,
+    "facilityName": "GGH BHALKI",
+    "action": "UPDATE",
+    "existingHId": 44,
+    "name": "TNRC Balki",
+    "usernameSlug": "tnrc_balki"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 6,
+    "talukaId": 30,
+    "facilityName": "GENERAL HOSPITAL HUMNABAD",
+    "action": "UPDATE",
+    "existingHId": 45,
+    "name": "TNRC Humnabad",
+    "usernameSlug": "tnrc_humnabad"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 17,
+    "talukaId": 57,
+    "facilityName": "GGH Afzalpur opp.Purasabhe taluka panchayat, Afzalpur",
+    "action": "UPDATE",
+    "existingHId": 91,
+    "name": "TNRC Afzalpur",
+    "usernameSlug": "tnrc_afzalpur"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 17,
+    "talukaId": 58,
+    "facilityName": "GGH Aland",
+    "action": "UPDATE",
+    "existingHId": 92,
+    "name": "TNRC Aland",
+    "usernameSlug": "tnrc_aland"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 17,
+    "talukaId": 59,
+    "facilityName": "GGH Chincholi",
+    "action": "UPDATE",
+    "existingHId": 62,
+    "name": "TNRC Chincholi",
+    "usernameSlug": "tnrc_chincholi"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 17,
+    "talukaId": 60,
+    "facilityName": "GGH Chittapur",
+    "action": "UPDATE",
+    "existingHId": 63,
+    "name": "TNRC Chittapur",
+    "usernameSlug": "tnrc_chittapur"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 17,
+    "talukaId": 61,
+    "facilityName": "GGH Jewargi",
+    "action": "UPDATE",
+    "existingHId": 93,
+    "name": "TNRC Jevargi",
+    "usernameSlug": "tnrc_jevargi"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 17,
+    "talukaId": 62,
+    "facilityName": "GGH Sedam, Tq Sedam",
+    "action": "UPDATE",
+    "existingHId": 64,
+    "name": "TNRC Sedam",
+    "usernameSlug": "tnrc_sedam"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 20,
+    "talukaId": 70,
+    "facilityName": "Taluk General Hospital Gangavathi",
+    "action": "UPDATE",
+    "existingHId": 68,
+    "name": "TNRC Gangavathi",
+    "usernameSlug": "tnrc_gangavathi"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 20,
+    "talukaId": 170,
+    "facilityName": "Taluk General Hospital Yalburga",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Yelburga",
+    "usernameSlug": "tnrc_yelburga"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 30,
+    "talukaId": 198,
+    "facilityName": "Taluk General Hospital Shahapur",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Shahpur",
+    "usernameSlug": "tnrc_shahpur"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 30,
+    "talukaId": 199,
+    "facilityName": "Taluk General Hospital Shorapur",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Surapur",
+    "usernameSlug": "tnrc_surapur"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 23,
+    "talukaId": 182,
+    "facilityName": "TGH Sindhanur",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Sindhanoor",
+    "usernameSlug": "tnrc_sindhanoor"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 23,
+    "talukaId": 80,
+    "facilityName": "TGH MANVI",
+    "action": "UPDATE",
+    "existingHId": 142,
+    "name": "TNRC Manvi",
+    "usernameSlug": "tnrc_manvi"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 23,
+    "talukaId": 79,
+    "facilityName": "TGH Devadurga",
+    "action": "UPDATE",
+    "existingHId": 141,
+    "name": "TNRC Devadurga",
+    "usernameSlug": "tnrc_devadurga"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 23,
+    "talukaId": 77,
+    "facilityName": "TGH LINGSAGUR",
+    "action": "UPDATE",
+    "existingHId": 72,
+    "name": "TNRC Lingsagur",
+    "usernameSlug": "tnrc_lingsagur"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 32,
+    "talukaId": 10,
+    "facilityName": "TALUKA GENERAL HOSPITAL",
+    "action": "UPDATE",
+    "existingHId": 136,
+    "name": "TNRC Kudligi",
+    "usernameSlug": "tnrc_kudligi"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 32,
+    "talukaId": 8,
+    "facilityName": "TALUK GENERAL HOSPITAL,",
+    "action": "UPDATE",
+    "existingHId": 134,
+    "name": "TNRC Hagaribommanahalli",
+    "usernameSlug": "tnrc_hagaribommanahalli"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 32,
+    "talukaId": 5,
+    "facilityName": "Government General Hospital Huvinahadagal",
+    "action": "UPDATE",
+    "existingHId": 40,
+    "name": "TNRC Hadagali",
+    "usernameSlug": "tnrc_hadagali"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 32,
+    "talukaId": 6,
+    "facilityName": "TALUKA GENERAL HOSPITAL",
+    "action": "UPDATE",
+    "existingHId": 88,
+    "name": "TNRC Harapanahalli",
+    "usernameSlug": "tnrc_harapanahalli"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 5,
+    "talukaId": 23,
+    "facilityName": "Taluk General Hospital",
+    "action": "UPDATE",
+    "existingHId": 112,
+    "name": "TNRC Bengaluru North - CV Raman Nagar",
+    "usernameSlug": "tnrc_bengalurunorthcvramannagar"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 5,
+    "talukaId": 25,
+    "facilityName": "General Hospital",
+    "action": "UPDATE",
+    "existingHId": 114,
+    "name": "TNRC Anekal",
+    "usernameSlug": "tnrc_anekal"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 5,
+    "talukaId": 116,
+    "facilityName": "General Hospital Yelahanka,",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "TNRC Bengaluru North",
+    "usernameSlug": "tnrc_bengalurunorth"
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 2,
+    "talukaId": 7,
+    "facilityName": null,
+    "action": "DEACTIVATE",
+    "existingHId": 41
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 2,
+    "talukaId": 11,
+    "facilityName": null,
+    "action": "DEACTIVATE",
+    "existingHId": 137
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 3,
+    "talukaId": 15,
+    "facilityName": null,
+    "action": "DEACTIVATE",
+    "existingHId": 37
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 3,
+    "talukaId": 18,
+    "facilityName": null,
+    "action": "DEACTIVATE",
+    "existingHId": 129
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 3,
+    "talukaId": 19,
+    "facilityName": null,
+    "action": "DEACTIVATE",
+    "existingHId": 130
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 5,
+    "talukaId": 24,
+    "facilityName": null,
+    "action": "DEACTIVATE",
+    "existingHId": 113
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 5,
+    "talukaId": 26,
+    "facilityName": null,
+    "action": "DEACTIVATE",
+    "existingHId": 115
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 10,
+    "talukaId": 140,
+    "facilityName": null,
+    "action": "DEACTIVATE",
+    "existingHId": 51
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 12,
+    "talukaId": 44,
+    "facilityName": null,
+    "action": "DEACTIVATE",
+    "existingHId": 53
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 12,
+    "talukaId": 45,
+    "facilityName": null,
+    "action": "DEACTIVATE",
+    "existingHId": 120
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 17,
+    "talukaId": 63,
+    "facilityName": null,
+    "action": "DEACTIVATE",
+    "existingHId": 139
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 20,
+    "talukaId": 71,
+    "facilityName": null,
+    "action": "DEACTIVATE",
+    "existingHId": 69
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 20,
+    "talukaId": 72,
+    "facilityName": null,
+    "action": "DEACTIVATE",
+    "existingHId": 144
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 23,
+    "talukaId": 81,
+    "facilityName": null,
+    "action": "DEACTIVATE",
+    "existingHId": 143
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 23,
+    "talukaId": 181,
+    "facilityName": null,
+    "action": "DEACTIVATE",
+    "existingHId": 140
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 24,
+    "talukaId": 83,
+    "facilityName": null,
+    "action": "DEACTIVATE",
+    "existingHId": 96
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 25,
+    "talukaId": 187,
+    "facilityName": null,
+    "action": "DEACTIVATE",
+    "existingHId": 122
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 25,
+    "talukaId": 187,
+    "facilityName": null,
+    "action": "DEACTIVATE",
+    "existingHId": 123
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 29,
+    "talukaId": 109,
+    "facilityName": null,
+    "action": "DEACTIVATE",
+    "existingHId": 132
+  },
+  {
+    "type": "TALUKA",
+    "districtId": 30,
+    "talukaId": 110,
+    "facilityName": null,
+    "action": "DEACTIVATE",
+    "existingHId": 81
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 5,
+    "talukaId": null,
+    "facilityName": "Vani Vilas Hospital",
+    "action": "UPDATE",
+    "existingHId": 1,
+    "name": "DNRC Bengaluru Urban - Vani Vilas Hospital",
+    "usernameSlug": "dnrc_bengaluruurban_vanivilas"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 5,
+    "talukaId": null,
+    "facilityName": "IGICH-Bengaluru",
+    "action": "UPDATE",
+    "existingHId": 2,
+    "name": "DNRC Bengaluru Urban - IGICH Bengaluru",
+    "usernameSlug": "dnrc_bengaluruurban_igich"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 5,
+    "talukaId": null,
+    "facilityName": "Bowring Hopsital",
+    "action": "UPDATE",
+    "existingHId": 3,
+    "name": "DNRC Bengaluru Urban - Bowring Hospital",
+    "usernameSlug": "dnrc_bengaluruurban_bowring"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 5,
+    "talukaId": null,
+    "facilityName": "C V Raman Nagar",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "DNRC Bengaluru Urban - C V Raman Nagar",
+    "usernameSlug": "dnrc_bengaluruurban_cvramannagar"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 5,
+    "talukaId": null,
+    "facilityName": "KC General Hospital",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "DNRC Bengaluru Urban - KC General Hospital",
+    "usernameSlug": "dnrc_bengaluruurban_kcgeneral"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 5,
+    "talukaId": null,
+    "facilityName": "Jayanagara General Hospital",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "DNRC Bengaluru Urban - Jayanagara General Hospital",
+    "usernameSlug": "dnrc_bengaluruurban_jayanagara"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 3,
+    "talukaId": null,
+    "facilityName": "Belgaum Institute of Medical Sciences (BIMS)",
+    "action": "UPDATE",
+    "existingHId": 4,
+    "name": "DNRC Belagavi - Belgaum Institute of Medical Sciences (BIMS)",
+    "usernameSlug": "dnrc_belagavi_bims"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 3,
+    "talukaId": null,
+    "facilityName": "Gokak",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "DNRC Belagavi - Gokak",
+    "usernameSlug": "dnrc_belagavi_gokak"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 2,
+    "talukaId": null,
+    "facilityName": "Vijayanagara Institute of Medical Sciences (VIMS)",
+    "action": "UPDATE",
+    "existingHId": 5,
+    "name": "DNRC Ballari - Vijayanagara Institute of Medical Sciences (VIMS)",
+    "usernameSlug": "dnrc_ballari_vims"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 2,
+    "talukaId": null,
+    "facilityName": "Ballary District Hospital",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "DNRC Ballari - District Hospital",
+    "usernameSlug": "dnrc_ballari_district"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 6,
+    "talukaId": null,
+    "facilityName": "Bidar Institute of Medical Sciences (BRIMS)",
+    "action": "UPDATE",
+    "existingHId": 6,
+    "name": "DNRC Bidar",
+    "usernameSlug": "dnrc_bidar"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 13,
+    "talukaId": null,
+    "facilityName": "Karnataka Institute of Medical Sciences (KIMS)",
+    "action": "UPDATE",
+    "existingHId": 19,
+    "name": "DNRC Dharwad - Karnataka Institute of Medical Sciences (KIMS)",
+    "usernameSlug": "dnrc_dharwad_kims"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 13,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "UPDATE",
+    "existingHId": 7,
+    "name": "DNRC Dharwad - District Hospital",
+    "usernameSlug": "dnrc_dharwad_district"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 15,
+    "talukaId": null,
+    "facilityName": "Hassan  Institute of Medical Sciences (HIMS)",
+    "action": "UPDATE",
+    "existingHId": 8,
+    "name": "DNRC Hassan",
+    "usernameSlug": "dnrc_hassan"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 21,
+    "talukaId": null,
+    "facilityName": "Mandya Institute of Medical Sciences (MIMS)",
+    "action": "UPDATE",
+    "existingHId": 9,
+    "name": "DNRC Mandya",
+    "usernameSlug": "dnrc_mandya"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 23,
+    "talukaId": null,
+    "facilityName": "Raichur Institute of Medical Sciences (RIMS)",
+    "action": "UPDATE",
+    "existingHId": 10,
+    "name": "DNRC Raichur",
+    "usernameSlug": "dnrc_raichur"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 25,
+    "talukaId": null,
+    "facilityName": "Shimoga Institute of Medical Sciences (SIMS)",
+    "action": "UPDATE",
+    "existingHId": 11,
+    "name": "DNRC Shivamogga",
+    "usernameSlug": "dnrc_shivamogga"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 1,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "UPDATE",
+    "existingHId": 12,
+    "name": "DNRC Bagalkot",
+    "usernameSlug": "dnrc_bagalkot"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 29,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "UPDATE",
+    "existingHId": 13,
+    "name": "DNRC Vijayapura",
+    "usernameSlug": "dnrc_vijayapura"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 7,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "UPDATE",
+    "existingHId": 14,
+    "name": "DNRC Chamarajanagar",
+    "usernameSlug": "dnrc_chamarajanagar"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 8,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "UPDATE",
+    "existingHId": 15,
+    "name": "DNRC Chikkaballapur",
+    "usernameSlug": "dnrc_chikkaballapur"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 9,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "UPDATE",
+    "existingHId": 16,
+    "name": "DNRC Chikkamagaluru",
+    "usernameSlug": "dnrc_chikkamagaluru"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 10,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "UPDATE",
+    "existingHId": 17,
+    "name": "DNRC Chitradurga",
+    "usernameSlug": "dnrc_chitradurga"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 12,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "UPDATE",
+    "existingHId": 18,
+    "name": "DNRC Davanagere",
+    "usernameSlug": "dnrc_davanagere"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 11,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "UPDATE",
+    "existingHId": 20,
+    "name": "DNRC Dakshina Kannada",
+    "usernameSlug": "dnrc_dakshinakannada"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 14,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "UPDATE",
+    "existingHId": 21,
+    "name": "DNRC Gadag",
+    "usernameSlug": "dnrc_gadag"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 17,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "UPDATE",
+    "existingHId": 22,
+    "name": "DNRC Kalaburgi",
+    "usernameSlug": "dnrc_kalaburgi"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 16,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "UPDATE",
+    "existingHId": 23,
+    "name": "DNRC Haveri",
+    "usernameSlug": "dnrc_haveri"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 18,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "UPDATE",
+    "existingHId": 24,
+    "name": "DNRC Kodagu",
+    "usernameSlug": "dnrc_kodagu"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 19,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "UPDATE",
+    "existingHId": 25,
+    "name": "DNRC Kolar",
+    "usernameSlug": "dnrc_kolar"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 20,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "UPDATE",
+    "existingHId": 26,
+    "name": "DNRC Koppal - District Hospital",
+    "usernameSlug": "dnrc_koppal_district"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 20,
+    "talukaId": null,
+    "facilityName": "Kushtagi",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "DNRC Koppal - Kushtagi",
+    "usernameSlug": "dnrc_koppal_kushtagi"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 22,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "UPDATE",
+    "existingHId": 27,
+    "name": "DNRC Mysuru",
+    "usernameSlug": "dnrc_mysuru"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 24,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "UPDATE",
+    "existingHId": 28,
+    "name": "DNRC Ramanagara",
+    "usernameSlug": "dnrc_ramanagara"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 26,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "UPDATE",
+    "existingHId": 29,
+    "name": "DNRC Tumakuru",
+    "usernameSlug": "dnrc_tumakuru"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 27,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "UPDATE",
+    "existingHId": 30,
+    "name": "DNRC Udupi",
+    "usernameSlug": "dnrc_udupi"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 27,
+    "talukaId": null,
+    "facilityName": null,
+    "action": "DEACTIVATE",
+    "existingHId": 109
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 28,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "UPDATE",
+    "existingHId": 31,
+    "name": "DNRC Uttara Kannada",
+    "usernameSlug": "dnrc_uttarakannada"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 32,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "CREATE",
+    "existingHId": null,
+    "name": "DNRC Vijayanagara",
+    "usernameSlug": "dnrc_vijayanagara"
+  },
+  {
+    "type": "DISTRICT",
+    "districtId": 30,
+    "talukaId": null,
+    "facilityName": "District Hospital",
+    "action": "UPDATE",
+    "existingHId": 32,
+    "name": "DNRC Yadgir",
+    "usernameSlug": "dnrc_yadgir"
+  }
+]
